@@ -1,0 +1,96 @@
+{
+  "episode": "ep01-judul-cerita",
+  "fps": 24,
+  "model_id": "eleven_v4",
+  "episodeAudioDir": "./episodes/ep01-judul-cerita/audio",
+  "publicAudioDir": "./public/audio/ep01",
+  "publicSfxDir": "./public/audio/ep01/sfx",
+  "syncOutputPath": "./src/episodes/ep01-sync.json",
+  "parts": [
+    {
+      "id": "part1",
+      "leadSilenceSec": 0.45,
+      "lines": [
+        {
+          "speaker": "Narator",
+          "voice": "narator",
+          "text": "Di ujung jalan lama dekat stasiun tua itu, ada sebuah rumah kosong yang lampunya selalu menyala setiap pukul sebelas malam.",
+          "pauseAfterSec": 0.5
+        },
+        {
+          "speaker": "Penjaga",
+          "voice": "sesepuh",
+          "speed": 0.94,
+          "text": "[slows down] Mas, kalau lewat sini lewat tengah malam, jangan pernah menoleh saat mendengar suara pintu diketuk.",
+          "pauseAfterSec": 0.6
+        },
+        {
+          "speaker": "Narator",
+          "voice": "narator",
+          "text": "Peringatan itu dianggap angin lalu... sampai hujan berhenti dan lampu jalan tiba-tiba padam satu per satu.",
+          "pauseAfterSec": 0.9
+        }
+      ]
+    },
+    {
+      "id": "part2",
+      "leadSilenceSec": 0.45,
+      "lines": [
+        {
+          "speaker": "Narator",
+          "voice": "narator",
+          "text": "Tepat pukul satu dini hari, tiga ketukan pelan terdengar dari pintu kayu di ujung lorong yang gelap.",
+          "pauseAfterSec": 0.5
+        },
+        {
+          "speaker": "Protagonis",
+          "voice": "protagonis",
+          "text": "[nervous] Siapa di luar? Tolong jangan bercanda jam segini!",
+          "pauseAfterSec": 0.55
+        },
+        {
+          "speaker": "Narator",
+          "voice": "narator",
+          "text": "Tidak ada jawaban. Sebaliknya, ketukan itu berpindah ke kaca jendela di belakang punggungnya.",
+          "pauseAfterSec": 0.9
+        }
+      ]
+    },
+    {
+      "id": "part3",
+      "leadSilenceSec": 0.45,
+      "lines": [
+        {
+          "speaker": "Narator",
+          "voice": "narator",
+          "text": "Saat pagi tiba, ia berlari keluar menemui ibu pemilik warung di seberang jalan.",
+          "pauseAfterSec": 0.45
+        },
+        {
+          "speaker": "Ibu Warung",
+          "voice": "wanita",
+          "text": "[shocked] Astaghfirullah, Mas... rumah itu sudah kosong sejak tiga tahun lalu! Tidak ada penjaga di sana.",
+          "pauseAfterSec": 0.6
+        },
+        {
+          "speaker": "Narator",
+          "voice": "narator",
+          "text": "Tangannya gemetar saat membuka telapak tangannya... kunci kuningan berkarat itu masih dingin dan basah oleh air hujan.",
+          "pauseAfterSec": 0.95
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "filename": "door_knock.mp3",
+      "prompt": "Three slow eerie hollow knocks on an old wooden door in a quiet hallway at night, horror atmosphere, no music",
+      "duration_seconds": 4
+    },
+    {
+      "filename": "window_tap.mp3",
+      "prompt": "Creepy slow fingernails tapping on a rain-streaked glass window at night, suspenseful ambience",
+      "duration_seconds": 4
+    }
+  ]
+}
