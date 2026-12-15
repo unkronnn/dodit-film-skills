@@ -1,6 +1,10 @@
-# Visual Direction, Multi-Angle Cinema & Subtitle Engine Guide
+# Visual Direction, Hybrid Cinema Engine & Subtitle Guide (v1.1)
 
-## 1. Visual Aesthetic ("Kabut Nusantara" 2D Shadow-Puppet Cinema)
+> Also read [cinematic-shot-catalog.md](./cinematic-shot-catalog.md) for the complete 12-Shot Variety Catalog, style-locked AI painterly scene prompts, and 8-cut Part rhythm, and copy starter components from [templates/remotion-engine/](../templates/remotion-engine/).
+
+## 1. Visual Aesthetic ("Kabut Nusantara" Hybrid 2D Cinema)
+
+- **Hybrid Visual Architecture (v1.1 Default):** Combine rich, style-locked **AI painterly 2D dark-folklore room/exterior backgrounds** (`backdropImage` inside `HybridCinemaStage.tsx`) with **animated 2D silhouette characters, dynamic practical lighting, rain streaks, drifting mist, storm lightning, sweeping flashlight cones, Dutch tilt (`dutchAngleDeg`), and varied cut transitions (`cut`, `lamp-flicker`, `mist-wipe`, `black-beat`)**. Pure SVG environments remain supported for lightweight scenes or foreground framing overlays.
 
 - **Color Contrast Principle:** Pair cool moonlit atmospheric mist (slate-indigo, moss-teal, sulfur-emerald, or cold dawn fog) against a single warm tungsten focal light (lantern, flickering porch bulb, flashlight cone, bedroom lamp, cigarette ember).
 - **Depth Separation:**

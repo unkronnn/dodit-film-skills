@@ -1,15 +1,16 @@
 ---
 name: dodit-film-skills
 description: >-
-  End-to-end AI 2D silhouette storytelling & folk-horror animation film studio
-  pipeline ("DODIT Film Skills"). Use when the user asks to create serialized
-  vertical short films (3 parts + 1 full movie in 9:16 and 16:9), generate
-  multi-character Indonesian voiceovers and AI sound effects via OpenRadio API
-  or ElevenLabs v4, build multi-angle Remotion 2D shadow-puppet animations with
-  progressive word-by-word subtitles and auto Frame-0 covers, render Full HD
-  MP4s and thumbnails, or configure 5-platform automated daily publishing
-  (YouTube Shorts & Long-form with auto thumbnail, TikTok, Instagram Reels,
-  Threads, and Facebook Page).
+  End-to-end AI 2D Hybrid Cinema storytelling & folk-horror film studio
+  pipeline ("DODIT Film Skills v1.1"). Use when the user asks to create
+  serialized vertical short films (3 parts + 1 full movie in 9:16 and 16:9),
+  generate multi-character Indonesian voiceovers and AI sound effects via
+  OpenRadio API or ElevenLabs v4, build multi-angle Remotion 2D animations
+  (Hybrid AI painterly scene backdrops + animated silhouette rigs + 12-shot
+  variety catalog + rain/fog/lightning/flashlight VFX + progressive centered
+  subtitles + auto Frame-0 covers), render Full HD MP4s and thumbnails, or
+  configure 5-platform automated daily publishing (YouTube Shorts & Long-form
+  with auto thumbnail, TikTok, Instagram Reels, Threads, and Facebook Page).
 ---
 
 # DODIT Film Skills — Autonomous 2D Animation Film Studio
@@ -30,7 +31,7 @@ Always enforce these production rules unless the user explicitly overrides them:
 
 1. **Natural Spoken Language (100% Natural Indonesian Default):** Write all narration and dialogue in natural, conversational Bahasa Indonesia (or the user's primary target language). Avoid mixing regional dialects inside TTS dialogue unless the user supplies custom voice recordings, so AI voice intonation stays completely human and never robotic.
 2. **Voice-First Audio Mix (`sfxGain = 0.5`):** Keep narration/dialogue voiceover at `1.0` and mix ambient beds & localized SFX at **50% level** (`ambient <= 0.12`, `sfx <= 0.38`) so speech is never drowned out.
-3. **High Visual Variety (Anti-Boring Multi-Angle Direction):** Never hold a single static frame longer than 8–10 seconds. Direct **7–9 distinct scene cuts per 1-minute Part** (wide establishing exterior → doorway/porch → interior room/corridor → prop/hand close-up → window/mirror cutaway → tense reveal).
+3. **High Visual Variety & Hybrid Cinema Mode (Anti-Boring Directing):** Never hold a single static angle longer than 8-9 seconds. Direct **7-9 distinct scene cuts per 1-minute Part** alternating across the 12-Shot Catalog (`Wide Exterior -> Approach Porch -> Two-Shot -> Interior Corridor -> Interior Bedroom/Room -> Doorway Peek -> Under-Door Shadow -> Window/Mirror Reflection -> Macro Prop Cutaway -> POV Flashlight -> Dutch-Angle Climax`). Prefer **Hybrid Cinema Mode** (cohesive style-locked AI painterly 2D room/exterior backdrops animated via `HybridCinemaStage.tsx` with 2.5D Ken Burns, animated SVG silhouettes, rain/fog/lightning/flashlight VFX, and varied cut transitions) over flat pure-vector scenes.
 4. **Progressive Centered Subtitles (Zero Pile-Up):** Display captions progressively word-by-word in short breathable chunks (max 4–5 words in `9:16`, max 8 words in `16:9`), centered horizontally, synchronized to exact per-line millisecond timestamps.
 5. **Automatic Cover / Thumbnail Embedding:** Always render thumbnails **first**, copy them into `public/thumbnails/epXX/`, and place the designed cover on **Frames 0–2 (`~0.12s`)** of each MP4 (`fadeIn={false}` on Scene 1) so TikTok, Instagram Reels, Threads, Facebook, and YouTube Shorts automatically use the designed cover on profile grids without manual replacement. Pair with YouTube API `upload_video_thumbnail` for `16:9` long-form videos.
 6. **Visual QA Gate Before Final Render:** Always render still previews (`renderStill`) of key scenes and all 4 thumbnails and visually inspect them before rendering Full HD MP4s. Verify every output MP4 with `ffprobe` (resolution, 24fps, duration, video+audio streams).
@@ -60,12 +61,13 @@ Load [references/script-and-audio-guide.md](./references/script-and-audio-guide.
 2. Composite 4 cohesive assets in Remotion (`1280×720` YouTube thumbnail + 3 `1080×1920` Part covers) and visually inspect every JPEG.
 3. Copy the verified JPEGs into `public/thumbnails/epXX/` so Phase 4 automatically embeds them on Frames 0–2 of each MP4.
 
-### Phase 4 — Multi-Angle 2D Silhouette Film Assembly & QA
-Load [references/visual-and-subtitle-engine.md](./references/visual-and-subtitle-engine.md) before authoring scenes, rigs, or cameras.
-1. Add episode-specific mood palettes, SVG silhouette character rigs, and **6+ distinct environments/interior angles** (exterior, doorway, corridor, bedroom/interior, close-up prop, dawn/twist cutaway).
-2. Author `src/episodes/epXX-<slug>.ts` with **7–9 scene cuts per Part**, relative camera pan deltas (`startX`/`endX` around `-70..+70`, NEVER absolute pixel coordinates), progressive captions aligned to `epXX-sync.json`, `sfxGain: 0.5`, and `coverImageFile` paths.
-3. Run `npx tsc --noEmit` to verify zero TypeScript errors.
-4. Render 6–8 keyframe PNG previews (`renderStill`) covering every new environment and inspect them visually. Fix any overlap, framing, or subtitle wrapping defects before rendering final videos.
+### Phase 4 — Hybrid Cinema 2D Film Assembly & QA
+Load [references/visual-and-subtitle-engine.md](./references/visual-and-subtitle-engine.md) and [references/cinematic-shot-catalog.md](./references/cinematic-shot-catalog.md) before authoring scenes, backdrops, rigs, or cameras.
+1. Bootstrap or extend the Remotion engine using the starter components in [templates/remotion-engine/](./templates/remotion-engine/) (`types.ts`, `HybridCinemaStage.tsx`, `SubtitleOverlay.tsx`).
+2. Generate **6-10 style-locked, text-free, character-free 16:9 painterly scene backgrounds** covering the episode's distinct rooms, corridors, exteriors, and macro close-ups (`public/scenes/epXX/`), OR combine them with custom SVG silhouette rigs & environments.
+3. Author `src/episodes/epXX-<slug>.ts` with **7-9 scene cuts per Part** following the 12-Shot Catalog (alternating wide/medium/interior/macro/POV/Dutch-angle climax), relative camera pan deltas (`startX`/`endX` around `-70..+70`, NEVER absolute pixel coordinates), varied `transitionType` (`cut`, `crossfade`, `lamp-flicker`, `mist-wipe`, `black-beat`), progressive captions aligned to `epXX-sync.json`, `sfxGain: 0.5`, and `coverImageFile` paths.
+4. Run `npx tsc --noEmit` to verify zero TypeScript errors.
+5. Render 6-8 keyframe PNG previews (`renderStill`) covering every new room/angle and inspect them visually. Fix any overlap, framing, or subtitle wrapping defects before rendering final videos.
 
 ### Phase 5 — Batch Full HD Render & Stream Verification
 1. Render all 5 MP4s via `@remotion/renderer` (`codec: "h264"`, `audioCodec: "aac"`, `audioBitrate: "192k"`, `crf: 18`, `pixelFormat: "yuv420p"`, `24fps`):

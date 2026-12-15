@@ -11,6 +11,7 @@
 Ubah satu ide cerita daerah, horor lokal, misteri, atau fiksi bersambung menjadi **3 video pendek vertikal (9:16)**, **1 film penuh vertikal (9:16)**, **1 film penuh widescreen (16:9)**, **4 poster cover otomatis**, dan **jadwal upload otomatis ke 5 platform sosmed** langsung dari AI coding agent kamu.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F5B742?style=for-the-badge)](./LICENSE)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-D9822B?style=for-the-badge)](https://github.com/unkronnn/dodit-film-skills/releases)
 [![Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills-1F4E3D?style=for-the-badge)](./skills/dodit-film-skills/SKILL.md)
 [![Works With](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-111815?style=for-the-badge)](#instalasi-cepat)
 [![Author](https://img.shields.io/badge/By-%40unkronnn%20%7C%20DODIT%20IDN-0E231D?style=for-the-badge)](https://github.com/unkronnn)
@@ -22,6 +23,17 @@ Ubah satu ide cerita daerah, horor lokal, misteri, atau fiksi bersambung menjadi
 ---
 
 > **English Summary:** `dodit-film-skills` is a free, open-source Agent Skill (MIT) built by [Syukron Maulana (`@unkronnn`)](https://github.com/unkronnn) for the [`@doditidn`](https://github.com/unkronnn) serialized 2D storytelling pipeline. Install it in Antigravity, Claude Code, Cursor, Codex, or OpenCode to automate scriptwriting, multi-character voiceover & AI SFX synthesis (OpenRadio / ElevenLabs v4), multi-angle 2D silhouette Remotion rendering with progressive centered subtitles and Frame-0 embedded covers, thumbnail generation, and 5-platform daily auto-publishing (YouTube, TikTok, Instagram Reels, Threads, and Facebook Page).
+
+---
+
+## Baru di v1.1.0: Hybrid Cinema Engine & Katalog 12 Shot Sinematik
+
+Update `v1.1.0` mengatasi kebosanan visual vector polos agar setiap episode terasa seperti film animasi pendek sungguhan:
+
+- **Mode Visual Hybrid (`HybridCinemaStage.tsx`):** Gabungkan background ilustrasi 2D bergaya painterly gelap (detail kamar tidur, lorong kos, kamar mandi, jendela hujan, hingga close-up benda) dengan siluet tokoh bergerak, gerakan kamera Ken Burns 2.5D, kemiringan *Dutch Angle*, dan color-grading terpadu.
+- **Katalog 12 Shot Sinematik (`cinematic-shot-catalog.md`):** Resep lengkap pergantian 7–9 sudut kamera per Part (`5–9 detik/cut`) mulai dari *Wide Exterior*, *Doorway Peek*, *Interior Bedroom*, *Under-Door Shadow*, *Window/Mirror Reflection*, *Macro Prop Cutaway*, *POV Flashlight Sweep*, sampai *Dutch-Angle Climax Reveal*.
+- **Efek Atmosfer & Transisi Dinamis Bawaan:** Hujan miring, kabut parallax, kilatan petir deterministik (`lightningIntensity`), sorot senter menyapu (`flashlightSweep`), kedipan lampu (`lampFlicker`), dan 5 gaya transisi (`cut`, `crossfade`, `lamp-flicker`, `mist-wipe`, `black-beat`).
+- **Starter Engine Remotion Siap Pakai (`templates/remotion-engine/`):** Langsung menyertakan `types.ts`, `HybridCinemaStage.tsx`, dan `SubtitleOverlay.tsx` yang bersih dan siap disalin ke workspace baru.
 
 ---
 
@@ -93,7 +105,7 @@ Lalu salin folder `skills/dodit-film-skills` ke lokasi skill sesuai AI coding ag
 
 ### Opsi 3: Tanpa Git (Download ZIP Siap Pakai)
 
-Buka halaman [**Releases**](https://github.com/unkronnn/dodit-film-skills/releases), unduh `DODIT-Film-Skills-v1.0.0.zip`, ekstrak folder `dodit-film-skills/`, dan pindahkan ke direktori skill di tabel atas.
+Buka halaman [**Releases**](https://github.com/unkronnn/dodit-film-skills/releases), unduh `DODIT-Film-Skills-v1.1.0.zip`, ekstrak folder `dodit-film-skills/`, dan pindahkan ke direktori skill di tabel atas.
 
 ---
 
@@ -143,12 +155,17 @@ dodit-film-skills/
 │       ├── LICENSE                            # Lisensi MIT
 │       ├── references/
 │       │   ├── script-and-audio-guide.md      # Formula naskah 3 Part + voiceover & SFX 50%
-│       │   ├── visual-and-subtitle-engine.md  # Engine Remotion 2D, kamera, subtitle & Frame 0
+│       │   ├── visual-and-subtitle-engine.md  # Engine Hybrid 2D, kamera, subtitle & Frame 0
+│       │   ├── cinematic-shot-catalog.md      # Katalog 12 shot sinematik & prompt painterly
 │       │   └── auto-publish-5-platform.md     # Blueprint auto-schedule 5 platform & YouTube API
 │       ├── scripts/
 │       │   ├── openradio-tts.mjs              # Generator TTS multi-karakter, SFX & sync JSON
 │       │   └── soundscape-template.py         # Generator ambience stereo bebas hak cipta (stdlib)
 │       └── templates/
+│           ├── remotion-engine/
+│           │   ├── types.ts                   # Schema episode & kamera v1.1 (Hybrid + VFX)
+│           │   ├── HybridCinemaStage.tsx      # Stage 2.5D Painterly + SVG + Rain/Fog/Flashlight
+│           │   └── SubtitleOverlay.tsx        # Subtitle progresif terpusat per kata
 │           ├── manifest.example.json          # Contoh manifest episode
 │           ├── upload-kit.template.md         # Template metadata & jadwal 4 slot harian
 │           └── zapier-workflow.template.ts    # Template workflow Zapier bersih (placeholder YOUR_*)
