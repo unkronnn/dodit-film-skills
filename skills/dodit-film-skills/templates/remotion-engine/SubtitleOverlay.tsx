@@ -7,6 +7,7 @@ interface SubtitleOverlayProps {
   currentTimeSec: number;
   aspect: AspectMode;
   mode?: "progressive" | "static";
+  highlightColor?: string;
 }
 
 interface TimedWord {
@@ -138,6 +139,7 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
   currentTimeSec,
   aspect,
   mode = "progressive",
+  highlightColor = "#fff7e3",
 }) => {
   const active = captions.find(
     (c) => currentTimeSec >= c.startSec && currentTimeSec <= c.endSec
@@ -249,7 +251,7 @@ export const SubtitleOverlay: React.FC<SubtitleOverlayProps> = ({
                 fontSize: isVertical ? 41 : 32,
                 lineHeight: 1.32,
                 fontWeight: isCurrent ? 650 : 500,
-                color: isCurrent ? "#fff7e3" : "#ece5d6",
+                color: isCurrent ? highlightColor : "#ece5d6",
                 letterSpacing: "0.015em",
                 textShadow: isCurrent
                   ? "0 2px 12px rgba(0, 0, 0, 0.96), 0 0 18px rgba(245, 183, 66, 0.35)"

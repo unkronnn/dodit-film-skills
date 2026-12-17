@@ -1,67 +1,86 @@
-# Cinematic 12-Shot Variety Catalog & Hybrid Visual Directing (v1.1)
+# Cinematic 16-Shot Catalog, 8 Camera Angles & Hybrid Directing (v2.0)
 
-Use this catalog to prevent visual fatigue and give every 60-75s Part the visual richness of a hand-directed animated horror short film.
+Short-form viewers swipe away within seconds when a video recycles 4–5 eye-level static images with identical linear zoom. Follow this v2.0 directing guide so every 60-second Part feels **hand-edited like an animated short film**.
 
-## 1. Hybrid Cinema Visual Mode (Recommended Default in v1.1)
-
-Pure vector SVG scenes are lightweight, but holding simple geometric shapes for an entire 3-minute episode can feel flat when depicting detailed interiors (bedrooms, tiled corridors, kitchens, rainy windows, vintage furniture, or close-up objects).
-
-**Hybrid Mode** combines the best of both worlds:
-1. **Layer 1 (AI Painterly 2D Scene Backdrop):** Generate a cohesive batch of **6-10 text-free, character-free painterly dark-folklore illustrations** (`16:9`, `1920x1080`) covering the episode's distinct rooms, corridors, exteriors, and macro close-up details.
-2. **Layer 2 (2.5D Motion & Color Grading in `HybridCinemaStage.tsx`):** Animate each backdrop with smooth Ken Burns pan/zoom, Dutch tilt (`dutchAngleDeg`), camera shake, and unified episode mood tinting (`backdropTintOpacity`).
-3. **Layer 3 (Animated SVG Silhouettes + Volumetric VFX):** Layer moving silhouette actors, flickering practical lamps, sweeping flashlight cones (`flashlightSweep`), falling rain (`rainIntensity`), drifting fog banks (`mistDensity`), lightning flashes (`lightningIntensity`), and floating dust motes directly over the painted environment.
-4. **Layer 4 (Dynamic Cut Grammar):** Vary transitions (`cut`, `crossfade`, `lamp-flicker`, `mist-wipe`, `black-beat`) so tense beats snap sharply instead of repeating identical slow fades.
+> Also read [visual-style-packs.md](./visual-style-packs.md) to pick your channel's **Style Pack** and **12 Mood Palettes**.
 
 ---
 
-## 2. Style-Lock Formula for Cohesive AI Scene Backdrops
+## 1. The 4-Layer Anti-Slideshow Formula
 
-Every generated backdrop in an episode MUST share the exact same style block so cutting from exterior alley to interior bedroom feels like one unified film:
-
-```text
-2D painterly dark atmospheric Indonesian folk-horror animation background, matte chiaroscuro brushwork, deep obsidian charcoal shadows (#070B09) paired with muted moonlit moss-teal mist (#1E3830) and a single warm amber tungsten practical light (#F5A623), rich architectural texture, subtle film grain, NO people, NO characters, NO text, NO watermark, NO logos, widescreen 16:9 composition with strong central focal depth safe for 9:16 vertical crop.
-```
-
-> **Important:** Always keep characters OUT of the static background image whenever you plan to animate walking/gesturing SVG silhouettes on top. Put human hands/objects into the image ONLY for pure **Macro Prop Cutaways** (`shot #10`) or **Reflection Shots** (`shot #9`).
+1. **Layer 1 — Unique Visual Backdrops (`12–18` per episode) + Hero Video Clips:**
+   - Generate **12–18 distinct, style-locked backdrops** via `scripts/generate-scenes.mjs` (or your agent's built-in image tool using `--export-prompts`).
+   - Optionally generate **2–4 short motion clips (3–5s MP4)** via an image-to-video model (Veo, Gemini Omni, Kling, Runway) for the **opening hook** and **Part 2/3 climax**, passed to `scene.backdropVideo` (muted `<OffthreadVideo>`).
+2. **Layer 1.5 — Mid-Plane Parallax Cutout (optional):**
+   - Supply `scene.midLayerImage` for transparent trees, silhouettes, or furniture drifting faster (`1.35×`) than the background.
+3. **Layer 2 — Articulated Silhouettes + Volumetric VFX + Foreground Framers:**
+   - Place characters from `SilhouetteRigs.tsx` (`10` actor types, `18` actions) ONLY when the shot benefits from foreground movement.
+   - Layer `ForegroundFrames` (`foliage`, `doorframe`, `door-crack`, `curtains`, `window-bars`, `keyhole`, `tunnel-arch`) for strong 2.5D depth occlusion.
+   - Vary VFX across cuts: multi-bank drifting mist, `rainIntensity`, `rainOnGlass`, `particles` (`dust` / `embers` / `ash` / `fireflies`), `swingingLamp`, `godRaysIntensity`, `flashlightSweep`, `lightningIntensity`, `heartbeatIntensity`, `glitchAtSec`.
+4. **Layer 3 — Non-Linear Eased Camera Motion + 8 Real Transitions:**
+   - Pick from **11 `camera.preset` curves** (`slow-dolly-in`, `pull-back-reveal`, `snap-zoom-in`, `pan-left`, `pan-right`, `tilt-up-reveal`, `tilt-down-dread`, `handheld-breathe`, `dutch-push`, `whip-settle`, `static-tension`) — never repeat the same direction 3× in a row.
+   - Mix **8 active `transitionType` entries**: `cut`, `crossfade`, `lamp-flicker`, `mist-wipe`, `black-beat`, `whip-blur`, `flash-cut`, `glitch-cut`.
 
 ---
 
-## 3. The 12-Shot Cinematic Variety Catalog
+## 2. The 8 Mandatory Camera Angles (`cameraAngle`)
 
-Never place two identical shot distances back-to-back. Alternate between **Wide -> Medium -> Interior -> Macro Close-Up -> POV -> Reveal** across **7-9 scene cuts per Part** (`5-9 seconds` per cut).
+When writing `scenes-manifest.json`, **never generate 10 eye-level centered rooms**. Use at least **5 different `cameraAngle` values** per episode (and never 3 identical angles back-to-back):
 
-| # | Shot Preset | Duration | Camera Deltas (`startX->endX`, `zoom`) | VFX & Transition | Visual Purpose & Background Prompt Cue |
+1. `eye-level` — grounded standard perspective with deep foreground/background
+2. `low-angle` — worm's-eye view looking upward so walls, trees, or gates loom overhead
+3. `high-angle` — elevated shot looking downward to make the protagonist feel exposed/trapped
+4. `birds-eye` — steep overhead top-down view (wet footprints on tile, winding alley, bed at night)
+5. `over-the-shoulder` — framed tightly past a blurred pillar, seatback, or doorframe on one side
+6. `dutch-tilt` — 10° tilted horizon for dread, confusion, or climax vertigo
+7. `through-gap` — claustrophobic peek through a half-open door crack, curtain, or iron bars
+8. `extreme-macro` — shallow depth-of-field close-up on a mystery prop (key, ticket, clock, puddle)
+
+---
+
+## 3. The 16-Shot Cinematic Variety Catalog (`shotType`)
+
+| # | `shotType` ID | Target Hold | Recommended `camera.preset` | Suggested `foreground` / VFX | Transition |
 | :-: | :--- | :-: | :--- | :--- | :--- |
-| 1 | **Wide Establishing Exterior** | `7-9s` | `X: -45 -> +35`, `zoom: 1.02 -> 1.09` | `mist: 0.65`, `rain: 0.4`, `crossfade` | Sets geography & weather (village gate, misty mountain ridge, rain-slick alley, old train station). |
-| 2 | **Approach / Porch / Gate** | `6-8s` | `X: -20 -> +30`, `zoom: 1.06 -> 1.15` | `lampFlicker: 0.85`, `cut` | Moves closer to the threshold: creaking wooden gate, flickering porch bulb, wet veranda tiles. |
-| 3 | **Medium Two-Shot Dialogue** | `7-9s` | `X: -15 -> +15`, `zoom: 1.05 -> 1.11` | `mist: 0.35`, `crossfade` | Protagonist talking to caretaker/elder with foreground silhouette framing (pillar/branch). |
-| 4 | **Tight Warning Reaction** | `5-7s` | `X: 0 -> 0`, `zoom: 1.16 -> 1.28` | `lampFlicker: 1.1`, `cut` | Tighter crop during ominous warning line; darken tint opacity as tension rises. |
-| 5 | **Interior Corridor Depth** | `6-8s` | `X: 0 -> 0`, `Y: +12 -> -8`, `zoom: 1.03 -> 1.16` | `lampFlicker: 1.2`, `mist-wipe` | 1-point perspective narrow hallway, peeling plaster walls, numbered wooden doors, blinking tube light. |
-| 6 | **Interior Room Wide (Bedroom / Living / Kitchen)** | `7-9s` | `X: -40 -> +40`, `zoom: 1.04 -> 1.12` | `dustMotes`, `crossfade` | Full interior environment: wooden bedframe, cupboard, desk lamp, rain-streaked glass window, wall calendar. |
-| 7 | **Doorway Peek (Claustrophobic Frame)** | `5-7s` | `X: -12 -> +18`, `zoom: 1.12 -> 1.22` | `flashlightSweep: true`, `cut` | Framing from behind a half-open wooden door peering into a dimly lit room or dark landing. |
-| 8 | **Under-Door Shadow / Creeping Puddle** | `5-6s` | `X: 0 -> 0`, `Y: +15 -> -10`, `zoom: 1.10 -> 1.24` | `lampFlicker: 0.9`, `black-beat` | Low floor-level angle pointing at the wooden door gap where dark water seeps or shadow feet pause outside. |
-| 9 | **Window / Foggy Mirror Reflection** | `6-8s` | `X: -18 -> +18`, `zoom: 1.08 -> 1.20` | `rain: 0.7`, `lightning: 0.8`, `lamp-flicker` | Raindrops sliding down glass pane or steamed bathroom mirror revealing a blurred figure behind. |
-| 10 | **Macro Prop Cutaway** | `4-6s` | `X: -10 -> +10`, `zoom: 1.14 -> 1.26` | `dustMotes`, `cut` | Dramatic close-up object that anchors the mystery (mossy brass key, wall clock at 02:14, wet rupiah note, black-framed photo). |
-| 11 | **POV Flashlight Sweep** | `6-8s` | `X: -55 -> +55`, `zoom: 1.08 -> 1.16`, `shake: 1.4` | `flashlightSweep: true`, `mist: 0.55`, `cut` | First-person beam sweeping dark attic stairs, forest tree trunks, or empty storage room. |
-| 12 | **Dutch-Angle Climax Reveal** | `5-7s` | `X: 0 -> 0`, `zoom: 1.10 -> 1.32`, `dutch: -3.5`, `shake: 3.2` | `lightning: 1.0`, `lightsOutAtSec`, `lamp-flicker` | Tilted Dutch-angle push-in with screen shake and sharp lightning/lamp-out shock right on the cliffhanger or twist! |
+| 1 | `wide-establishing` | `4.5–5.5s` | `pull-back-reveal` or `pan-right` | `foliage`, `rainIntensity`, `overlay.locationChyron` | `crossfade` |
+| 2 | `low-angle-tower` | `3.5–4.5s` | `tilt-up-reveal` | `godRaysIntensity`, `lightningIntensity` | `cut` |
+| 3 | `approach-threshold` | `4.0–5.0s` | `slow-dolly-in` | `doorframe`, `lampFlicker: 1.0` | `mist-wipe` |
+| 4 | `two-shot-dialogue` | `4.5–5.5s` | `handheld-breathe` | `curtains` or `foliage`, warm `candle-gold` | `cut` |
+| 5 | `over-the-shoulder` | `3.5–4.5s` | `slow-dolly-in` | `doorframe`, `particles: "dust"` | `cut` |
+| 6 | `tight-reaction` | `3.0–4.0s` | `static-tension` | `heartbeatIntensity: 0.6`, `lampFlicker: 1.2` | `cut` |
+| 7 | `interior-corridor` | `4.0–5.0s` | `slow-dolly-in` | `swingingLamp`, `tunnel-arch` | `mist-wipe` |
+| 8 | `interior-room` | `4.5–5.5s` | `pan-left` | `curtains`, `rainOnGlass` | `crossfade` |
+| 9 | `doorway-peek` | `3.5–4.5s` | `whip-settle` | `door-crack`, `flashlightSweep` | `black-beat` |
+| 10 | `keyhole-voyeur` | `3.0–4.0s` | `slow-dolly-in` | `keyhole`, `heartbeatIntensity: 0.75` | `cut` |
+| 11 | `under-door-shadow` | `3.5–4.5s` | `tilt-down-dread` | `blood-crimson`, `lampFlicker: 1.1` | `black-beat` |
+| 12 | `birds-eye-topdown` | `3.5–4.5s` | `pull-back-reveal` | `godRaysIntensity: 0.4`, `particles: "ash"` | `whip-blur` |
+| 13 | `window-reflection` | `4.0–5.0s` | `handheld-breathe` | `rainOnGlass`, `window-bars`, `lightningIntensity: 0.9` | `lamp-flicker` |
+| 14 | `macro-prop` | `3.0–4.0s` | `slow-dolly-in` | `particles: "dust"` or `"embers"`, `sepia-1940s` | `cut` |
+| 15 | `pov-flashlight` | `3.5–4.5s` | `pan-right` + `shake: 1.6` | `flashlightSweep`, `mistDensity: 0.65` | `whip-blur` |
+| 16 | `dutch-climax` | `3.0–4.5s` | `dutch-push` or `snap-zoom-in` | `punchAtSec`, `glitchAtSec`, `lightsOutAtSec`, `heartbeatIntensity: 1.0` | `glitch-cut` or `flash-cut` |
 
 ---
 
-## 4. Recommended 8-Cut Blueprint for a 65-Second Part
+## 4. Recommended 12-Cut Blueprint (60-Second Part · `3.5–5.5s` per cut)
 
-Use this ready-made sequence rhythm when authoring `src/episodes/epXX.ts`:
+Never reuse the same `backdropImage` on two adjacent cuts, and keep **every cut ≤ 6.0 seconds** (max hard gate `6.5s` in `audit-visuals.mjs`):
 
-- **Part 1 (Arrival & Warning — ~65s, 8 cuts):**
-  `#1 Wide Exterior (8s)` -> `#2 Approach Porch (7s)` -> `#3 Two-Shot Caretaker (9s)` -> `#4 Tight Warning (7s)` -> `#5 Interior Corridor (8s)` -> `#10 Macro Key/Prop (6s)` -> `#6 Interior Bedroom Wide (10s)` -> `#8 Under-Door Shadow Cliffhanger (10s)`
-- **Part 2 (Escalation Inside — ~65s, 8 cuts):**
-  `#6 Bedroom Night (8s)` -> `#10 Wall Clock / Prop Cutaway (6s)` -> `#7 Doorway Peek (8s)` -> `#5 Flickering Corridor (8s)` -> `#11 POV Flashlight Sweep (9s)` -> `#9 Window / Mirror Reflection (9s)` -> `#4 Tight Reaction (7s)` -> `#12 Dutch-Angle Climax Cliffhanger (10s)`
-- **Part 3 (Confrontation & Cold Dawn Twist — ~65s, 8 cuts):**
-  `#12 Dutch-Angle Terror Resume (7s)` -> `#11 Panic Escape Flashlight (8s)` -> `#5 Corridor Flight (7s)` -> `#2 Burst Out Doorway (7s)` -> `#1 Cold Dawn Exterior (9s)` -> `#3 Two-Shot Local Reveal (9s)` -> `#10 Final Proof Macro Cutaway (8s)` -> `#6/9 Haunting Final Echo (10s)`
+- **Part 1 (Hook, Arrival & Warning — 12 cuts, ~58s):**
+  1. `wide-establishing` (5s · hook text + location chyron · `storm-indigo`)
+  2. `low-angle-tower` (4s · `sodium-alley`)
+  3. `macro-prop` (3.5s · key/ticket/sign detail · `candle-gold`)
+  4. `approach-threshold` (4.5s · `corridor-dread`)
+  5. `two-shot-dialogue` (5.5s · caretaker · `candle-gold`)
+  6. `tight-reaction` (3.5s · warning line · `corridor-dread`)
+  7. `over-the-shoulder` (4.5s · `candle-gold`)
+  8. `interior-corridor` (5s · `swingingLamp` · `hospital-fluorescent`)
+  9. `birds-eye-topdown` (4s · wet footprints · `moonlit-mist`)
+  10. `interior-room` (5s · `rainOnGlass` · `corridor-dread`)
+  11. `window-reflection` (4.5s · `storm-indigo`)
+  12. `under-door-shadow` (4.5s · cliffhanger + `heartbeatIntensity` · `blood-crimson`)
 
----
+- **Part 2 (Escalation Inside — 12 cuts, ~58s):**
+  Alternate between `interior-room`, `macro-prop` (clock `02:14 WIB`), `doorway-peek` (`door-crack`), `interior-corridor` (`lamp-flicker`), `keyhole-voyeur`, `pov-flashlight` (`whip-blur`), `birds-eye-topdown`, `window-reflection` (`rainOnGlass` + `lightning`), `tight-reaction` (`heartbeat`), `low-angle-tower`, `under-door-shadow`, and `dutch-climax` (`snap-zoom-in` + `glitch-cut` + `lightsOutAtSec`).
 
-## 5. Dual-Aspect (`9:16` + `16:9`) Safe Composition Rule
-
-Because every episode renders BOTH `1080x1920` (Shorts/TikTok/Reels) and `1920x1080` (YouTube Long-Form) from the same scene specs:
-- Place the primary visual anchor (doorway, bed, window, macro object) near `focusX` (typically `760..1160` in `1920` canonical space).
-- `HybridCinemaStage` automatically crops and centers `backdropImage` smoothly around `focusX` with generous bleed (`scale >= 1.24` in `9:16` plus subtle overscan when `dutchAngleDeg !== 0`) so angled tilts and camera shake NEVER expose black edges.
+- **Part 3 (Flight & Cold Dawn Twist — 12 cuts, ~58s):**
+  Resume on `dutch-climax` (`flash-cut`), cut fast (`3–4s`) through `pov-flashlight`, `interior-corridor` (`whip-blur`), `over-the-shoulder`, `approach-threshold`, then **snap the palette from `ember-terror` straight to `cold-dawn`** via `black-beat` for `wide-establishing` morning reveal, `two-shot-dialogue`, `sepia-archive` flashback macro (`stylePack` override), `tight-reaction`, `macro-prop` final proof, and `window-reflection` haunting echo.

@@ -1,0 +1,123 @@
+{
+  "episodeId": "ep01-midnight-station",
+  "stylePack": "kabut-nusantara",
+  "aspectRatio": "16:9",
+  "imageSize": "2K",
+  "outDir": "public/scenes/ep01",
+  "scenes": [
+    {
+      "id": "s01-station-ext-wide",
+      "filename": "01_station_exterior_wide.png",
+      "shotType": "wide-establishing",
+      "cameraAngle": "high-angle",
+      "mood": "storm-indigo",
+      "subject": "An abandoned vintage Indonesian colonial railway station at midnight during a rainstorm, wet iron canopy roof, gleaming rails fading into dark misty trees, one lone glowing ticket booth lamp"
+    },
+    {
+      "id": "s02-station-arch-low",
+      "filename": "02_station_arch_low.png",
+      "shotType": "low-angle-tower",
+      "cameraAngle": "low-angle",
+      "mood": "sodium-alley",
+      "subject": "Towering weathered concrete archway entrance of an old train station with peeling cream paint, rusted vintage hanging station clock, flickering warm sodium streetlamp overhead, rain dripping off rusted eaves"
+    },
+    {
+      "id": "s03-ticket-window-ots",
+      "filename": "03_ticket_window_ots.png",
+      "shotType": "over-the-shoulder",
+      "cameraAngle": "over-the-shoulder",
+      "mood": "candle-gold",
+      "subject": "Dark iron-barred vintage wooden ticket counter seen from the dim tiled waiting hall, warm amber desk lamp glowing from inside the booth illuminating dust motes and a worn wooden ledge"
+    },
+    {
+      "id": "s04-macro-brass-ticket",
+      "filename": "04_macro_cardboard_ticket.png",
+      "shotType": "macro-prop",
+      "cameraAngle": "extreme-macro",
+      "mood": "sepia-1940s",
+      "subject": "Close-up of a damp, frayed, yellowed thick cardboard vintage train ticket with faded blank punch-holes resting on dark wet teak wood, tiny glistening water droplets beside it",
+      "keepCharacterFree": true
+    },
+    {
+      "id": "s05-platform-corridor",
+      "filename": "05_platform_corridor.png",
+      "shotType": "interior-corridor",
+      "cameraAngle": "eye-level",
+      "mood": "corridor-dread",
+      "subject": "Long one-point perspective deserted train platform corridor with mossy patterned terrazzo tiles, cast-iron pillars receding into dense drifting fog, hanging flickering pendant bulbs"
+    },
+    {
+      "id": "s06-clock-overhead",
+      "filename": "06_waiting_hall_birdseye.png",
+      "shotType": "birds-eye-topdown",
+      "cameraAngle": "birds-eye",
+      "mood": "moonlit-mist",
+      "subject": "Empty vintage railway waiting hall floor with cracked checkerboard tiles, two long dark wooden benches, and a trail of wet muddy shoe prints leading straight toward the dark platform exit"
+    },
+    {
+      "id": "s07-train-door-crack",
+      "filename": "07_carriage_door_crack.png",
+      "shotType": "doorway-peek",
+      "cameraAngle": "through-gap",
+      "mood": "hospital-fluorescent",
+      "subject": "Interior of an old green economy-class train carriage seen narrowly through the sliding steel connecting door gap, rows of cracked dark-vinyl seats under cold flickering pale green fluorescent tubes"
+    },
+    {
+      "id": "s08-carriage-aisle-wide",
+      "filename": "08_carriage_aisle_wide.png",
+      "shotType": "interior-room",
+      "cameraAngle": "low-angle",
+      "mood": "corridor-dread",
+      "subject": "Low-angle view down the center aisle of a vintage empty night train carriage, scuffed linoleum floor reflecting dim ceiling tubes, metal luggage racks, dark rain-streaked windows along both sides"
+    },
+    {
+      "id": "s09-window-rain-reflection",
+      "filename": "09_window_rain_reflection.png",
+      "shotType": "window-reflection",
+      "cameraAngle": "eye-level",
+      "mood": "storm-indigo",
+      "subject": "Rain-streaked aluminum-framed train window at night looking out into pitch-black misty forest, faint ghostly reflections of empty seats and eerie blurry pale seated silhouettes across the wet glass pane",
+      "keepCharacterFree": false
+    },
+    {
+      "id": "s10-under-seat-shadow",
+      "filename": "10_under_door_shadow.png",
+      "shotType": "under-door-shadow",
+      "cameraAngle": "low-angle",
+      "mood": "blood-crimson",
+      "subject": "Floor-level close-up of the narrow metal gap beneath a locked train compartment sliding door, faint dark crimson emergency light seeping through alongside creeping dark muddy rainwater"
+    },
+    {
+      "id": "s11-ghost-platform-pov",
+      "filename": "11_ghost_platform_pov.png",
+      "shotType": "pov-flashlight",
+      "cameraAngle": "eye-level",
+      "mood": "sulfur-toxic",
+      "subject": "Overgrown unlit abandoned rural railway platform swallowed by thick eerie mist and wild tall grass, rusted broken platform sign with completely blank weathered surface, collapsed wooden roof beams"
+    },
+    {
+      "id": "s12-climax-vestibule-dutch",
+      "filename": "12_climax_vestibule_dutch.png",
+      "shotType": "dutch-climax",
+      "cameraAngle": "dutch-tilt",
+      "mood": "ember-terror",
+      "subject": "Cramped metallic train vestibule corridor tilted dramatically, violently swaying overhead chain and sparks of harsh warm amber-red emergency light cutting through rolling dense steam and rain outside the open door"
+    },
+    {
+      "id": "s13-dawn-platform-bright",
+      "filename": "13_dawn_platform_cold.png",
+      "shotType": "wide-establishing",
+      "cameraAngle": "eye-level",
+      "mood": "cold-dawn",
+      "subject": "Quiet active Indonesian railway station platform at crisp cold early morning dawn, pale silver-blue sky and soft rising mist, clean empty steel track bed where the rear carriage should have been, warm distant horizon light"
+    },
+    {
+      "id": "s14-macro-watch-stop",
+      "filename": "14_macro_pocket_watch.png",
+      "shotType": "macro-prop",
+      "cameraAngle": "extreme-macro",
+      "mood": "cold-dawn",
+      "subject": "Extreme macro close-up of a cracked vintage silver wristwatch resting beside wet ash and a tiny crumpled damp paper stub on cool grey stone, soft pale morning dawn reflection on the cracked glass"
+    }
+  ]
+}

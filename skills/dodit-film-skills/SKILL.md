@@ -2,85 +2,106 @@
 name: dodit-film-skills
 description: >-
   End-to-end AI 2D Hybrid Cinema storytelling & folk-horror film studio
-  pipeline ("DODIT Film Skills v1.1"). Use when the user asks to create
+  pipeline ("DODIT Film Skills v2.0"). Use when the user asks to create
   serialized vertical short films (3 parts + 1 full movie in 9:16 and 16:9),
-  generate multi-character Indonesian voiceovers and AI sound effects via
-  OpenRadio API or ElevenLabs v4, build multi-angle Remotion 2D animations
-  (Hybrid AI painterly scene backdrops + animated silhouette rigs + 12-shot
-  variety catalog + rain/fog/lightning/flashlight VFX + progressive centered
-  subtitles + auto Frame-0 covers), render Full HD MP4s and thumbnails, or
-  configure 5-platform automated daily publishing (YouTube Shorts & Long-form
-  with auto thumbnail, TikTok, Instagram Reels, Threads, and Facebook Page).
+  generate multi-character voiceovers and AI sound effects (OpenRadio API or
+  ElevenLabs v4), batch-generate style-locked varied-angle scene backdrops
+  (Gemini Nano Banana 2.1 / OpenAI / built-in image tool), build fast-paced
+  multi-plane Remotion 2.5D animations (6 Visual Style Packs, 12 Mood Palettes,
+  16-Shot Catalog, 8 camera angles, 11 eased camera presets, 8 active
+  transitions, motion-video hero clip slots, 7 foreground framers, VFX pack,
+  10 articulated silhouette rigs, progressive centered subtitles, auto Frame-0
+  covers), audit visual variety before rendering, or configure 5-platform
+  automated daily publishing.
 ---
 
-# DODIT Film Skills — Autonomous 2D Animation Film Studio
+# DODIT Film Skills v2.0 — Autonomous 2D Hybrid Cinema Studio
 
-Turn any AI coding agent into an automated end-to-end 2D silhouette film production studio. Given a story idea, local urban legend, or channel niche, produce a complete serialized episode package:
+Turn any AI coding agent into an end-to-end animated storytelling studio. Given a story idea, local urban legend, historical mystery, or channel niche, produce a complete serialized episode package:
 
 - **3 Serialized Vertical Videos (`1080×1920`, ~60–75s each):** Part 1, Part 2, Part 3 (Shorts / TikTok / IG Reels / Threads / FB Reels)
 - **1 Full Story Vertical (`1080×1920`, ~3–4 min):** Stitched complete episode with intro, chapter cards, and outro
 - **1 Full Story Widescreen (`1920×1080`, ~3–4 min):** Cinematic YouTube long-form episode
-- **4 High-CTR Posters:** 1 YouTube Thumbnail (`1280×720`) + 3 Vertical Covers (`1080×1920`), embedded automatically on Frame 0–2 of every MP4
-- **5-Platform Upload Kit & Automated Daily Scheduler:** Google Drive + Zapier Durable Workflow + Buffer + YouTube Auto-Thumbnail
+- **4 High-CTR Posters:** 1 YouTube Thumbnail (`1280×720`) + 3 Vertical Covers (`1080×1920`), embedded automatically on Frames 0–2 of every MP4
+- **5-Platform Upload Kit & Automated Daily Scheduler:** Upload metadata + Zapier Durable Workflow template (or self-hosted publisher)
 
 ---
 
 ## Core Production Standards (Mandatory)
 
-Always enforce these production rules unless the user explicitly overrides them:
+Always enforce these standards unless the user explicitly overrides them:
 
-1. **Natural Spoken Language (100% Natural Indonesian Default):** Write all narration and dialogue in natural, conversational Bahasa Indonesia (or the user's primary target language). Avoid mixing regional dialects inside TTS dialogue unless the user supplies custom voice recordings, so AI voice intonation stays completely human and never robotic.
-2. **Voice-First Audio Mix (`sfxGain = 0.5`):** Keep narration/dialogue voiceover at `1.0` and mix ambient beds & localized SFX at **50% level** (`ambient <= 0.12`, `sfx <= 0.38`) so speech is never drowned out.
-3. **High Visual Variety & Hybrid Cinema Mode (Anti-Boring Directing):** Never hold a single static angle longer than 8-9 seconds. Direct **7-9 distinct scene cuts per 1-minute Part** alternating across the 12-Shot Catalog (`Wide Exterior -> Approach Porch -> Two-Shot -> Interior Corridor -> Interior Bedroom/Room -> Doorway Peek -> Under-Door Shadow -> Window/Mirror Reflection -> Macro Prop Cutaway -> POV Flashlight -> Dutch-Angle Climax`). Prefer **Hybrid Cinema Mode** (cohesive style-locked AI painterly 2D room/exterior backdrops animated via `HybridCinemaStage.tsx` with 2.5D Ken Burns, animated SVG silhouettes, rain/fog/lightning/flashlight VFX, and varied cut transitions) over flat pure-vector scenes.
-4. **Progressive Centered Subtitles (Zero Pile-Up):** Display captions progressively word-by-word in short breathable chunks (max 4–5 words in `9:16`, max 8 words in `16:9`), centered horizontally, synchronized to exact per-line millisecond timestamps.
-5. **Automatic Cover / Thumbnail Embedding:** Always render thumbnails **first**, copy them into `public/thumbnails/epXX/`, and place the designed cover on **Frames 0–2 (`~0.12s`)** of each MP4 (`fadeIn={false}` on Scene 1) so TikTok, Instagram Reels, Threads, Facebook, and YouTube Shorts automatically use the designed cover on profile grids without manual replacement. Pair with YouTube API `upload_video_thumbnail` for `16:9` long-form videos.
-6. **Visual QA Gate Before Final Render:** Always render still previews (`renderStill`) of key scenes and all 4 thumbnails and visually inspect them before rendering Full HD MP4s. Verify every output MP4 with `ffprobe` (resolution, 24fps, duration, video+audio streams).
-7. **Security Hygiene:** Never hardcode API keys, OAuth tokens, or personal account IDs into source files. Always read secrets from environment variables (e.g. `OPENRADIO_API_KEY`).
+1. **Natural Spoken Language:** Write narration and dialogue in natural, conversational Bahasa Indonesia (or the user's requested language). Avoid mixing regional dialects inside TTS dialogue unless the user supplies custom voice recordings, so AI intonation stays natural.
+2. **Voice-First Audio Mix (`sfxGain = 0.5`):** Keep voiceover at `1.0` and mix ambient beds & localized SFX at **50%** (`ambient <= 0.12`, `sfx <= 0.38`) so speech is never drowned out.
+3. **Anti-Slideshow Visual Directing (v2.0 Mandatory):**
+   - Never hold a single static shot longer than **5.5–6.0 seconds** (hard limit `6.5s`). Direct **10–14 distinct cuts per 60-second Part** (`3.0–5.5s` per cut).
+   - Generate **12–18 unique style-locked backdrops** per 3-Part episode via `scripts/generate-scenes.mjs` (or your agent's image generator tool using `--export-prompts`). **Do NOT silently fall back to pure-SVG flat shapes** unless the user explicitly requests SVG-only mode or has zero image generation option after being asked.
+   - Maintain **≥ 70% hybrid backdrop coverage** (`backdropImage` or 3–5s `backdropVideo` hero clips for opening hook & climax). Never recycle a single backdrop more than 2–3× across an episode, and **never repeat the same `backdropImage` or `shotType` back-to-back**.
+   - Vary **camera angles** (`cameraAngle`: at least 5 of the 8 angles per episode — `eye-level`, `low-angle`, `high-angle`, `birds-eye`, `over-the-shoulder`, `dutch-tilt`, `through-gap`, `extreme-macro`), **mood palettes** (at least 3 of the 12 moods per Part), **eased `camera.preset` motions** (never 3 identical directions in a row), **8 `transitionType` entries**, **foreground occlusion framers**, and **atmospheric VFX**.
+4. **Pick a Distinct Visual Style Pack:** Choose 1 of the 6 Style Packs (`kabut-nusantara`, `noir-ink-rain`, `sepia-archive`, `vhs-found-footage`, `graphic-chiaroscuro`, `dusk-folklore`) matching the channel's genre — never force every story into dark moss-green. Override `stylePack` per scene for flashbacks or found-footage clips.
+5. **Progressive Centered Subtitles:** Display captions progressively word-by-word in short breathable chunks (max 5 words in `9:16`, max 8 in `16:9`), centered horizontally, synchronized to exact millisecond line timestamps.
+6. **Automatic Frame 0–2 Cover Embedding:** Render thumbnails **first**, copy them to `public/thumbnails/epXX/`, and let `EpisodeRenderer` place them on Frames 0–2 (`fadeIn={false}` on Scene 1).
+7. **Automated Visual Audit + Still QA Gate:** Before rendering Full HD MP4s, run `scripts/audit-visuals.mjs` (fix all `[ERR]`, target **Score ≥ 85/100**), run `npx tsc --noEmit`, and visually inspect 6–8 rendered keyframe PNG stills + all 4 thumbnails. Verify final MP4s with `ffprobe`.
+8. **Security Hygiene:** Never hardcode API keys, OAuth tokens, or personal account IDs into source files. Always read secrets from environment variables (`OPENRADIO_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`).
 
 ---
 
 ## Production Pipeline (Execute in Order)
 
-### Phase 1 — Channel Bootstrap & Story Architecture
-Load [references/script-and-audio-guide.md](./references/script-and-audio-guide.md) when planning a new channel or episode.
-1. Ask or confirm the user's **brand name**, **handle**, **recurring protagonist**, and **story premise/region**.
-2. If the project workspace does not exist yet, scaffold a Remotion TypeScript studio (`remotion`, `@remotion/bundler`, `@remotion/renderer`, `react`, `typescript`).
-3. Write a tight 3-Part serialized script with strong hooks, rising tension, cliffhangers at the end of Part 1 and Part 2, and a memorable plot twist in Part 3. Save `episodes/epXX-<slug>/SCRIPT.md` and `episodes/epXX-<slug>/openradio_manifest.json` (model from [templates/manifest.example.json](./templates/manifest.example.json)).
+### Phase 1 — Channel Bootstrap, Style Pack & Story Architecture
+Load [references/script-and-audio-guide.md](./references/script-and-audio-guide.md) and [references/visual-style-packs.md](./references/visual-style-packs.md).
+1. Confirm the user's **brand name**, **handle**, **recurring protagonist**, **story premise/genre**, and preferred **Style Pack** (`kabut-nusantara`, `noir-ink-rain`, `sepia-archive`, `vhs-found-footage`, `graphic-chiaroscuro`, or `dusk-folklore`).
+2. If no Remotion studio exists yet, scaffold a Remotion TypeScript workspace (`remotion`, `@remotion/bundler`, `@remotion/renderer`, `react`, `typescript`) and copy the entire [templates/remotion-engine/](./templates/remotion-engine/) folder into `src/engine/`.
+3. Write a tight 3-Part serialized script with a sharp 3-second hook, escalating suspense, cliffhangers ending Parts 1 and 2, and a memorable twist in Part 3. Save `episodes/epXX-<slug>/SCRIPT.md` and `openradio_manifest.json` (from [templates/manifest.example.json](./templates/manifest.example.json)).
 
 ### Phase 2 — Multi-Character Voiceover, AI SFX & Procedural Soundscape
-1. Synthesize line-by-line voiceovers (`part1.mp3`, `part2.mp3`, `part3.mp3`), AI sound effects (`sfx-v1`), and exact millisecond timings (`src/episodes/epXX-sync.json`) using [scripts/openradio-tts.mjs](./scripts/openradio-tts.mjs):
+1. Synthesize line-by-line voiceovers (`part1..3.mp3`), AI SFX, and exact millisecond timings (`src/episodes/epXX-sync.json`) using [scripts/openradio-tts.mjs](./scripts/openradio-tts.mjs):
    ```bash
    OPENRADIO_API_KEY="<user-key>" node scripts/openradio-tts.mjs episodes/epXX-<slug>/openradio_manifest.json
    ```
-   *(If the user supplies pre-recorded MP3s instead of OpenRadio, measure exact durations with `ffprobe` and detect speech beats with `ffmpeg silencedetect`.)*
-2. Generate copyright-free stereo ambient beds tailored to the episode's setting using [scripts/soundscape-template.py](./scripts/soundscape-template.py) (Python stdlib only, zero external dependencies).
-3. Inspect the generated `part1..3.mp3` audio and `epXX-sync.json` to confirm natural pacing and zero pronunciation artifacts.
+   *(If the user provides pre-recorded MP3s, measure durations with `ffprobe` and detect speech beats with `ffmpeg silencedetect`.)*
+2. Generate copyright-free stereo ambient beds tailored to the setting using [scripts/soundscape-template.py](./scripts/soundscape-template.py).
 
 ### Phase 3 — Thumbnail Generation First (Enables Auto Frame-0 Covers)
-1. Generate a clean, text-free 16:9 painterly folk-horror background illustration keeping the **left 38%** dark/uncluttered (for YouTube title typography) and the **bottom-right corner** dark/clear (for YouTube's duration badge).
-2. Composite 4 cohesive assets in Remotion (`1280×720` YouTube thumbnail + 3 `1080×1920` Part covers) and visually inspect every JPEG.
-3. Copy the verified JPEGs into `public/thumbnails/epXX/` so Phase 4 automatically embeds them on Frames 0–2 of each MP4.
+1. Generate a clean, text-free 16:9 hero poster illustration (keeping the **left 38%** dark for YouTube title text and the **bottom-right corner** clear for the duration badge).
+2. Composite 4 cohesive posters (`1280×720` YouTube thumbnail + 3 `1080×1920` Part covers) and visually inspect every JPEG.
+3. Copy verified JPEGs into `public/thumbnails/epXX/`.
 
-### Phase 4 — Hybrid Cinema 2D Film Assembly & QA
-Load [references/visual-and-subtitle-engine.md](./references/visual-and-subtitle-engine.md) and [references/cinematic-shot-catalog.md](./references/cinematic-shot-catalog.md) before authoring scenes, backdrops, rigs, or cameras.
-1. Bootstrap or extend the Remotion engine using the starter components in [templates/remotion-engine/](./templates/remotion-engine/) (`types.ts`, `HybridCinemaStage.tsx`, `SubtitleOverlay.tsx`).
-2. Generate **6-10 style-locked, text-free, character-free 16:9 painterly scene backgrounds** covering the episode's distinct rooms, corridors, exteriors, and macro close-ups (`public/scenes/epXX/`), OR combine them with custom SVG silhouette rigs & environments.
-3. Author `src/episodes/epXX-<slug>.ts` with **7-9 scene cuts per Part** following the 12-Shot Catalog (alternating wide/medium/interior/macro/POV/Dutch-angle climax), relative camera pan deltas (`startX`/`endX` around `-70..+70`, NEVER absolute pixel coordinates), varied `transitionType` (`cut`, `crossfade`, `lamp-flicker`, `mist-wipe`, `black-beat`), progressive captions aligned to `epXX-sync.json`, `sfxGain: 0.5`, and `coverImageFile` paths.
-4. Run `npx tsc --noEmit` to verify zero TypeScript errors.
-5. Render 6-8 keyframe PNG previews (`renderStill`) covering every new room/angle and inspect them visually. Fix any overlap, framing, or subtitle wrapping defects before rendering final videos.
+### Phase 4 — Style-Locked Scene Generation & Hybrid 2.5D Assembly
+Load [references/visual-and-subtitle-engine.md](./references/visual-and-subtitle-engine.md) and [references/cinematic-shot-catalog.md](./references/cinematic-shot-catalog.md).
+1. Author `episodes/epXX-<slug>/scenes-manifest.json` with **12–18 distinct scenes** modeled on [templates/scenes-manifest.example.json](./templates/scenes-manifest.example.json), mixing at least 5 `cameraAngle` values and 4+ `mood` palettes.
+2. Audit the manifest before spending image credits:
+   ```bash
+   node scripts/audit-visuals.mjs episodes/epXX-<slug>/scenes-manifest.json
+   ```
+3. Generate all scene backdrops into `public/scenes/epXX/`:
+   ```bash
+   # Gemini Nano Banana 2.1 (or --provider=openai, or --export-prompts for built-in image tools)
+   GEMINI_API_KEY="<user-key>" node scripts/generate-scenes.mjs episodes/epXX-<slug>/scenes-manifest.json
+   ```
+   *(Optional hero polish: generate 2–4 muted 3–5s image-to-video MP4 clips for the opening hook and climax and wire them via `scene.backdropVideo`.)*
+4. Author `src/episodes/epXX-<slug>.ts` using `EpisodeSpec` from `src/engine/types.ts`:
+   - **10–14 cuts per Part** (`3.0–5.5s` each), alternating `shotType`, `cameraAngle`, `mood`, `camera.preset`, and `transitionType`.
+   - Use `foreground` occlusion frames, layered VFX (`rainOnGlass`, `particles`, `swingingLamp`, `godRaysIntensity`, `heartbeatIntensity`, `glitchAtSec`), and `overlay` (`locationChyron`, `timestamp`, `hookText`) purposefully.
+   - Anchor `captions` to exact millisecond boundaries in `epXX-sync.json`, set `sfxGain: 0.5`, and set `coverImageFile`.
+   - Keep `camera.startX` / `endX` as small relative deltas (`-75..+75`), never absolute pixel coordinates.
+5. Run the **mandatory pre-render audit & QA gate**:
+   ```bash
+   node scripts/audit-visuals.mjs src/episodes/epXX-<slug>.ts --public=public
+   npx tsc --noEmit
+   ```
+   Fix all `[ERR]` findings before rendering.
+6. Render 6–8 keyframe PNG previews (`renderStill`) across distinct rooms, angles, and both `9:16` / `16:9` aspects and inspect them visually.
 
 ### Phase 5 — Batch Full HD Render & Stream Verification
-1. Render all 5 MP4s via `@remotion/renderer` (`codec: "h264"`, `audioCodec: "aac"`, `audioBitrate: "192k"`, `crf: 18`, `pixelFormat: "yuv420p"`, `24fps`):
-   - `epXX_part1_9x16.mp4` (`1080×1920`, `< 180s` for YouTube Shorts)
-   - `epXX_part2_9x16.mp4` (`1080×1920`, `< 180s`)
-   - `epXX_part3_9x16.mp4` (`1080×1920`, `< 180s`)
+1. Render all 5 MP4s via `@remotion/renderer` (`h264`, `aac` `192k`, `crf: 18`, `yuv420p`, `24fps`):
+   - `epXX_part1_9x16.mp4`, `epXX_part2_9x16.mp4`, `epXX_part3_9x16.mp4` (`1080×1920`, `< 180s` for Shorts)
    - `epXX_full_9x16.mp4` (`1080×1920`)
    - `epXX_full_16x9.mp4` (`1920×1080`)
-2. Run `ffprobe` on all 5 MP4s to confirm non-zero size, exact dimensions, `24/1` fps, and both video + audio streams.
+2. Verify every MP4 with `ffprobe` (non-zero size, exact resolution, `24/1` fps, video + audio streams).
 
 ### Phase 6 — 5-Platform Upload Kit & Automated Daily Scheduling
-Load [references/auto-publish-5-platform.md](./references/auto-publish-5-platform.md) when generating metadata or setting up auto-upload.
-1. Generate `episodes/epXX-<slug>/UPLOAD_KIT_EPXX.md` from [templates/upload-kit.template.md](./templates/upload-kit.template.md) ensuring **every YouTube title is strictly ≤ 100 characters**.
-2. Deploy or update the user's 5-platform Zapier Durable Workflow from [templates/zapier-workflow.template.ts](./templates/zapier-workflow.template.ts) (supporting `_YYYYMMDD` daily scheduling tags, automatic `epXX` metadata presets, and YouTube `upload_video_thumbnail`).
-3. Upload thumbnails (`epXX_thumb_16x9.jpg`, `epXX_cover_part1..3.jpg`) and dated MP4s (`_YYYYMMDD`) to the user's Google Drive trigger folder at **1 episode per day** (`08:00`, `13:00`, `17:00`, `20:00 WIB`), respecting Buffer Free's 10-scheduled-posts-per-channel quota.
-4. Verify live Zapier runs and Buffer scheduled timestamps before reporting completion.
+Load [references/auto-publish-5-platform.md](./references/auto-publish-5-platform.md).
+1. Generate `episodes/epXX-<slug>/UPLOAD_KIT_EPXX.md` from [templates/upload-kit.template.md](./templates/upload-kit.template.md) ensuring every YouTube title is **≤ 100 characters**.
+2. Deploy or update the user's 5-platform Zapier Durable Workflow from [templates/zapier-workflow.template.ts](./templates/zapier-workflow.template.ts) (use staggered off-the-hour WIB slots such as `08:07`, `13:11`, `17:13`, `20:17` and retry backoff to avoid `:00` global YouTube API throttling, plus Just-In-Time waiting if uploading bulk batches on Buffer Free).
+3. Verify live scheduled runs and timestamps before reporting completion.

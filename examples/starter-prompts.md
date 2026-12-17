@@ -10,7 +10,7 @@ Salin salah satu prompt di bawah ini ke AI coding agent kamu setelah folder `ski
 Gunakan skill dodit-film-skills.
 Buatkan project studio animasi 2D baru untuk channel "Arsip Malam Nusantara" (@arsipmalamid) dengan tokoh utama Dimas.
 Buat Episode 1 bertema legenda lokal sebuah pos pendakian berkabut di Jawa Tengah.
-Ikuti semua standar produksi: Bahasa Indonesia percakapan natural, SFX 50%, 7 sampai 9 pergantian angle per Part, subtitle muncul bertahap di tengah layar, serta render 4 thumbnail dulu untuk ditanam di Frame 0 sampai 2 setiap MP4.
+Ikuti semua standar produksi v2.0: Bahasa Indonesia percakapan natural, SFX 50%, 10 sampai 14 cut per Part (3-5.5 detik) memakai 12-16 backdrop variasi sudut kamera, subtitle muncul bertahap di tengah layar, lolos audit-visuals.mjs, serta render 4 thumbnail dulu untuk ditanam di Frame 0 sampai 2 setiap MP4.
 ```
 
 ---
@@ -51,5 +51,17 @@ Gunakan palet warna sepia gelap dan cahaya lampu peron hangat, tetap dengan 3 Pa
 
 ```text
 Gunakan skill dodit-film-skills bagian Phase 6 (references/auto-publish-5-platform.md dan templates/zapier-workflow.template.ts).
-Bantu saya menyiapkan template workflow Zapier + Buffer + Google Drive untuk menjadwalkan 1 episode per hari (Part 1 jam 08:00, Part 2 jam 13:00, Part 3 jam 17:00, dan Full jam 20:00 WIB) ke YouTube Shorts & Videos (termasuk auto-thumbnail), TikTok, Instagram Reels, Threads, dan Facebook Page.
+Bantu saya menyiapkan template workflow Zapier + Buffer + Google Drive untuk menjadwalkan 1 episode per hari (Part 1 jam 08:07, Part 2 jam 13:11, Part 3 jam 17:13, dan Full jam 20:17 WIB) ke YouTube Shorts & Videos (termasuk auto-thumbnail), TikTok, Instagram Reels, Threads, dan Facebook Page.
+```
+
+---
+
+## 6. Maksimalkan Variasi Visual v2.0 (Style Pack + Cross-Style Flashback + Klip Video)
+
+```text
+Gunakan skill dodit-film-skills v2.0.
+Buat Episode 1 channel misteri urban "Arsip Peron" (@arsipperon) menggunakan Style Pack `noir-ink-rain` untuk adegan masa kini, lalu override ke `sepia-archive` saat adegan flashback tahun 1982 dan `vhs-found-footage` saat rekaman CCTV.
+1. Susun scenes-manifest.json berisi 16 backdrop unik dengan minimal 6 cameraAngle berbeda (termasuk birds-eye, low-angle, through-gap, extreme-macro, dan dutch-tilt) lalu jalankan scripts/generate-scenes.mjs.
+2. Susun 12 cut per Part (3-5.5 detik per cut) dengan minimal 4 mood palette per Part, foreground frames (door-crack, window-bars, foliage), dan variasi 8 transisi aktif.
+3. Jalankan scripts/audit-visuals.mjs sampai skor >= 90/100 dan npx tsc --noEmit 0 error sebelum render final.
 ```

@@ -11,7 +11,7 @@
 Ubah satu ide cerita daerah, horor lokal, misteri, atau fiksi bersambung menjadi **3 video pendek vertikal (9:16)**, **1 film penuh vertikal (9:16)**, **1 film penuh widescreen (16:9)**, **4 poster cover otomatis**, dan **jadwal upload otomatis ke 5 platform sosmed** langsung dari AI coding agent kamu.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F5B742?style=for-the-badge)](./LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.1.0-D9822B?style=for-the-badge)](https://github.com/unkronnn/dodit-film-skills/releases)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-D9822B?style=for-the-badge)](https://github.com/unkronnn/dodit-film-skills/releases)
 [![Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills-1F4E3D?style=for-the-badge)](./skills/dodit-film-skills/SKILL.md)
 [![Works With](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-111815?style=for-the-badge)](#instalasi-cepat)
 [![Author](https://img.shields.io/badge/By-%40unkronnn%20%7C%20DODIT%20IDN-0E231D?style=for-the-badge)](https://github.com/unkronnn)
@@ -26,14 +26,18 @@ Ubah satu ide cerita daerah, horor lokal, misteri, atau fiksi bersambung menjadi
 
 ---
 
-## Baru di v1.1.0: Hybrid Cinema Engine & Katalog 12 Shot Sinematik
+## Baru di v2.0.0: Rombak Total Variasi Visual & Anti-Slideshow Engine
 
-Update `v1.1.0` mengatasi kebosanan visual vector polos agar setiap episode terasa seperti film animasi pendek sungguhan:
+Update **`v2.0.0`** menjawab langsung masukan komunitas soal visual yang terasa monoton/seperti slideshow di versi sebelumnya:
 
-- **Mode Visual Hybrid (`HybridCinemaStage.tsx`):** Gabungkan background ilustrasi 2D bergaya painterly gelap (detail kamar tidur, lorong kos, kamar mandi, jendela hujan, hingga close-up benda) dengan siluet tokoh bergerak, gerakan kamera Ken Burns 2.5D, kemiringan *Dutch Angle*, dan color-grading terpadu.
-- **Katalog 12 Shot Sinematik (`cinematic-shot-catalog.md`):** Resep lengkap pergantian 7–9 sudut kamera per Part (`5–9 detik/cut`) mulai dari *Wide Exterior*, *Doorway Peek*, *Interior Bedroom*, *Under-Door Shadow*, *Window/Mirror Reflection*, *Macro Prop Cutaway*, *POV Flashlight Sweep*, sampai *Dutch-Angle Climax Reveal*.
-- **Efek Atmosfer & Transisi Dinamis Bawaan:** Hujan miring, kabut parallax, kilatan petir deterministik (`lightningIntensity`), sorot senter menyapu (`flashlightSweep`), kedipan lampu (`lampFlicker`), dan 5 gaya transisi (`cut`, `crossfade`, `lamp-flicker`, `mist-wipe`, `black-beat`).
-- **Starter Engine Remotion Siap Pakai (`templates/remotion-engine/`):** Langsung menyertakan `types.ts`, `HybridCinemaStage.tsx`, dan `SubtitleOverlay.tsx` yang bersih dan siap disalin ke workspace baru.
+| Aspek Visual | v1.1.0 | v2.0.0 (Sekarang) |
+| :--- | :--- | :--- |
+| **Gaya & Warna** | 1 gaya lumut-amber, 4 palet (3 mirip hijau) | **6 Visual Style Packs** (*Kabut Nusantara*, *Noir Ink*, *Sepia Archive*, *VHS Found-Footage*, *Graphic Chiaroscuro*, *Dusk Folklore*) + **12 Mood Palettes** |
+| **Katalog Shot & Angle** | 12 shot, mayoritas eye-level | **16-Shot Catalog** + **8 sudut kamera wajib** (*bird's-eye*, *low-angle*, *over-the-shoulder*, *through-gap*, *extreme-macro*, *Dutch tilt*, dll.) |
+| **Pacing & Aset** | 6–10 gambar, `5–10s/cut` | **12–18 backdrop unik** via `scripts/generate-scenes.mjs` + dukungan **klip video `backdropVideo`** (`<OffthreadVideo>`), ritme **10–14 cut/Part (`3.0–5.5s`)** |
+| **Kamera & Transisi** | `interpolate` linear, `transitionType` belum aktif, bleed `9:16` rawan bocor | **11 eased `camera.preset`** + zoom punch + bleed `9:16` matematis (`≥ 1.24×`) + **8 transisi aktif** (`cut`, `crossfade`, `lamp-flicker`, `mist-wipe`, `black-beat`, `whip-blur`, `flash-cut`, `glitch-cut`) |
+| **VFX & Kedalaman 2.5D** | Kabut 2 oval SVG, hujan, debu, senter | **7-bank kabut blur**, `rainOnGlass`, **4 partikel** (`dust`, `embers`, `ash`, `fireflies`), `swingingLamp`, `godRays`, **film grain**, **scanlines VHS**, **glitch**, **heartbeat vignette**, **7 `ForegroundFrames`** parallax |
+| **Engine Starter & QA** | 3 file (`types`, `Stage`, `Subtitle`), tanpa validator | **10 komponen lengkap** (termasuk `SilhouetteRigs` 10 tokoh/18 aksi, `EpisodeRenderer`, `ChromeOverlay`) + **validator otomatis `scripts/audit-visuals.mjs`** (skor 0–100) |
 
 ---
 
@@ -63,7 +67,7 @@ Membuat channel animasi cerita bersambung sendirian biasanya terhenti karena pek
 flowchart LR
     A["1. Ide Cerita\n& Naskah 3 Part"] --> B["2. Voiceover Multi-Karakter\n+ AI SFX 50% + Ambience"]
     B --> C["3. Render 4 Poster\nThumbnail & Cover Dulu"]
-    C --> D["4. Remotion 2D Studio\n7-9 Angle + Subtitle Bertahap\n+ Auto Cover Frame 0-2"]
+    C --> D["4. Remotion 2.5D Studio\n10-14 Cut + Audit Visual\n+ Auto Cover Frame 0-2"]
     D --> E["5. Visual QA & ffprobe\nRender 5 MP4 Full HD"]
     E --> F["6. Google Drive -> Zapier -> Buffer\nAuto-Post 5 Sosmed + YT Thumb"]
 ```
@@ -72,7 +76,7 @@ flowchart LR
 
 - **Bahasa Indonesia Percakapan Natural:** Dialog ditulis mengalir seperti percakapan harian agar intonasi TTS tidak kaku atau terdengar seperti robot.
 - **Audio Mixing Mengutamakan Suara (`sfxGain = 0.5`):** Suara narator dan dialog dijaga di `1.0`, sementara ambient dan SFX dikunci di `50%` supaya cerita tetap jelas didengar.
-- **Variasi Visual Tinggi (`7–9` Angle per Part):** Adegan tidak diam di satu frame lebih dari `8–10 detik`, selalu berpindah antara eksterior, pintu, koridor, interior kamar, close-up objek, dan klimaks.
+- **Variasi Visual Tinggi & Anti-Slideshow (`10–14` Cut per Part):** Setiap adegan ditahan maksimal `3–5.5 detik` (batas keras `6.5 detik`), selalu berganti antara 16 jenis shot, 8 sudut kamera, 12 mood warna, 11 preset kamera *eased*, dan 8 transisi aktif — dicek otomatis lewat `scripts/audit-visuals.mjs`.
 - **Subtitle Progresif di Tengah Layar:** Teks muncul perlahan mengikuti timestamp milidetik setiap dialog (maksimal `4–5` kata di `9:16`, `8` kata di `16:9`) sehingga bersih dan tidak menumpuk.
 - **Cover Otomatis di Semua Platform:** Thumbnail dirender lebih dulu lalu ditanam pada Frame 0–2 setiap MP4 (`fadeIn={false}` di Scene 1), ditambah langkah API `upload_video_thumbnail` otomatis untuk YouTube.
 - **Gerbang QA Sebelum Render Final:** Agent selalu merender preview still PNG dulu untuk diperiksa secara visual, lalu memverifikasi resolusi dan stream audio-video semua MP4 memakai `ffprobe`.
@@ -105,13 +109,13 @@ Lalu salin folder `skills/dodit-film-skills` ke lokasi skill sesuai AI coding ag
 
 ### Opsi 3: Tanpa Git (Download ZIP Siap Pakai)
 
-Buka halaman [**Releases**](https://github.com/unkronnn/dodit-film-skills/releases), unduh `DODIT-Film-Skills-v1.1.0.zip`, ekstrak folder `dodit-film-skills/`, dan pindahkan ke direktori skill di tabel atas.
+Buka halaman [**Releases**](https://github.com/unkronnn/dodit-film-skills/releases), unduh `DODIT-Film-Skills-v2.0.0.zip`, ekstrak folder `dodit-film-skills/`, dan pindahkan ke direktori skill di tabel atas.
 
 ---
 
 ## Mulai Produksi dalam 1 Prompt
 
-Setelah skill terpasang, buka project baru di AI coding agent kamu dan langsung kirim salah satu prompt berikut (lihat koleksi lengkap 5 skenario di [examples/starter-prompts.md](./examples/starter-prompts.md)):
+Setelah skill terpasang, buka project baru di AI coding agent kamu dan langsung kirim salah satu prompt berikut (lihat koleksi lengkap 6 skenario di [examples/starter-prompts.md](./examples/starter-prompts.md)):
 
 ### 1. Bangun Studio & Episode Pertama
 
@@ -148,25 +152,36 @@ dodit-film-skills/
 │   ├── banner.jpg                             # Banner hero 16:9
 │   └── social-preview.jpg                     # GitHub OpenGraph preview (1280x640)
 ├── examples/
-│   └── starter-prompts.md                     # 5 contoh prompt siap salin
+│   └── starter-prompts.md                     # 6 contoh prompt siap salin
 ├── skills/
 │   └── dodit-film-skills/                     # Folder utama Agent Skill (salin folder ini)
 │       ├── SKILL.md                           # Instruksi 6 fase + standar produksi wajib
 │       ├── LICENSE                            # Lisensi MIT
 │       ├── references/
 │       │   ├── script-and-audio-guide.md      # Formula naskah 3 Part + voiceover & SFX 50%
-│       │   ├── visual-and-subtitle-engine.md  # Engine Hybrid 2D, kamera, subtitle & Frame 0
-│       │   ├── cinematic-shot-catalog.md      # Katalog 12 shot sinematik & prompt painterly
+│       │   ├── visual-style-packs.md          # 6 Visual Style Packs + 12 Mood Palettes
+│       │   ├── visual-and-subtitle-engine.md  # Engine Hybrid 2.5D, kamera, subtitle & Frame 0
+│       │   ├── cinematic-shot-catalog.md      # Katalog 16 shot, 8 angle & blueprint 12 cut
 │       │   └── auto-publish-5-platform.md     # Blueprint auto-schedule 5 platform & YouTube API
 │       ├── scripts/
 │       │   ├── openradio-tts.mjs              # Generator TTS multi-karakter, SFX & sync JSON
-│       │   └── soundscape-template.py         # Generator ambience stereo bebas hak cipta (stdlib)
+│       │   ├── soundscape-template.py         # Generator ambience stereo bebas hak cipta (stdlib)
+│       │   ├── generate-scenes.mjs            # Generator 12-18 backdrop (Gemini / OpenAI / prompt export)
+│       │   └── audit-visuals.mjs              # Validator anti-monoton & skor variasi visual (0-100)
 │       └── templates/
-│           ├── remotion-engine/
-│           │   ├── types.ts                   # Schema episode & kamera v1.1 (Hybrid + VFX)
-│           │   ├── HybridCinemaStage.tsx      # Stage 2.5D Painterly + SVG + Rain/Fog/Flashlight
-│           │   └── SubtitleOverlay.tsx        # Subtitle progresif terpusat per kata
-│           ├── manifest.example.json          # Contoh manifest episode
+│           ├── remotion-engine/               # 10 komponen starter Remotion v2.0 siap salin
+│           │   ├── types.ts                   # Schema episode, shot, angle, style pack & VFX
+│           │   ├── palettes.ts                # 12 Mood Palettes + 6 Visual Style Packs
+│           │   ├── cameraPresets.ts           # 11 eased camera motion presets + zoom punch
+│           │   ├── ForegroundFrames.tsx       # 7 framing parallax (foliage, door-crack, keyhole, dll.)
+│           │   ├── CinematicVfx.tsx           # Mist 7-bank, rain-on-glass, embers/ash, grain, VHS, glitch
+│           │   ├── SilhouetteRigs.tsx         # 10 tokoh siluet artikulasi + 18 aksi + LanternProp
+│           │   ├── HybridCinemaStage.tsx      # Stage 2.5D image/video + 8 transisi aktif
+│           │   ├── ChromeOverlay.tsx          # Title bar, VHS HUD, chyron, hook, intro/chapter/outro
+│           │   ├── SubtitleOverlay.tsx        # Subtitle progresif terpusat per kata
+│           │   └── EpisodeRenderer.tsx        # PartRenderer + FullEpisodeRenderer + Frame-0 cover
+│           ├── manifest.example.json          # Contoh manifest audio/TTS episode
+│           ├── scenes-manifest.example.json   # Contoh manifest 14 backdrop variasi 8 sudut kamera
 │           ├── upload-kit.template.md         # Template metadata & jadwal 4 slot harian
 │           └── zapier-workflow.template.ts    # Template workflow Zapier bersih (placeholder YOUR_*)
 ├── LICENSE                                    # MIT License
@@ -183,6 +198,9 @@ dodit-film-skills/
 - **Audio Voiceover (pilih salah satu):**
   - API key [OpenRadio](https://openradio.io) / ElevenLabs v4 (disimpan di environment variable `OPENRADIO_API_KEY`, tidak pernah ditulis di source code), **atau**
   - File MP3 rekaman suara milikmu sendiri
+- **Visual Backdrop Generator (pilih salah satu):**
+  - `GEMINI_API_KEY` (Gemini Nano Banana 2.1) atau `OPENAI_API_KEY` (`gpt-image-1`) lewat `scripts/generate-scenes.mjs`, **atau**
+  - Tool image generator bawaan AI agent menggunakan `node scripts/generate-scenes.mjs <manifest> --export-prompts`
 - **Auto-Upload 5 Platform (opsional):** Google Drive, Zapier, dan Buffer (paket gratis Buffer mendukung 3 channel sekaligus)
 
 ---
@@ -193,13 +211,13 @@ dodit-film-skills/
 Ya. Seluruh file di repository ini dirilis gratis dengan lisensi **MIT**. Kamu bebas memakainya untuk membangun channel YouTube, TikTok, Instagram, Threads, maupun Facebook Page milikmu sendiri atau proyek klien.
 
 **Apakah hanya bisa untuk konten horor?**
-Tidak. Preset visual bawaannya bergaya siluet gelap ala cerita misteri dan folklore Indonesia, tetapi kamu bisa mengubah tema ke sejarah lokal, cerita rakyat, fiksi detektif, atau drama pendek cukup dari prompt pertama.
+Tidak. Tersedia **6 Visual Style Packs** bawaan (`kabut-nusantara`, `noir-ink-rain`, `sepia-archive`, `vhs-found-footage`, `graphic-chiaroscuro`, `dusk-folklore`) dan **12 Mood Palettes**, sehingga kamu bisa membuat konten sejarah lokal, cerita rakyat, fiksi detektif noir, found-footage, maupun drama pendek — bahkan mencampur style berbeda untuk adegan flashback.
 
 **Kenapa di template Facebook memakai Facebook Page, bukan profil personal / FB Pro?**
 Meta membatasi API publikasi otomatis pihak ketiga untuk profil personal (termasuk yang mengaktifkan Mode Profesional). Facebook Page (Halaman Kreator) mendukung auto-publish via API sekaligus mendukung monetisasi konten Meta.
 
 **Apakah ada data pribadi atau API key di dalam repository ini?**
-Tidak ada. Semua template menggunakan placeholder (`YOUR_*`) dan script membaca kunci dari environment variable `OPENRADIO_API_KEY`.
+Tidak ada. Semua template menggunakan placeholder (`YOUR_*`) dan script membaca kunci dari environment variable (`OPENRADIO_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`).
 
 ---
 

@@ -1,79 +1,77 @@
-# Visual Direction, Hybrid Cinema Engine & Subtitle Guide (v1.1)
+# Visual Engine v2.0 & Subtitle Guide
 
-> Also read [cinematic-shot-catalog.md](./cinematic-shot-catalog.md) for the complete 12-Shot Variety Catalog, style-locked AI painterly scene prompts, and 8-cut Part rhythm, and copy starter components from [templates/remotion-engine/](../templates/remotion-engine/).
-
-## 1. Visual Aesthetic ("Kabut Nusantara" Hybrid 2D Cinema)
-
-- **Hybrid Visual Architecture (v1.1 Default):** Combine rich, style-locked **AI painterly 2D dark-folklore room/exterior backgrounds** (`backdropImage` inside `HybridCinemaStage.tsx`) with **animated 2D silhouette characters, dynamic practical lighting, rain streaks, drifting mist, storm lightning, sweeping flashlight cones, Dutch tilt (`dutchAngleDeg`), and varied cut transitions (`cut`, `lamp-flicker`, `mist-wipe`, `black-beat`)**. Pure SVG environments remain supported for lightweight scenes or foreground framing overlays.
-
-- **Color Contrast Principle:** Pair cool moonlit atmospheric mist (slate-indigo, moss-teal, sulfur-emerald, or cold dawn fog) against a single warm tungsten focal light (lantern, flickering porch bulb, flashlight cone, bedroom lamp, cigarette ember).
-- **Depth Separation:**
-  - Front limbs & foreground silhouettes: deep obsidian ink (`#050908`)
-  - Back limbs: muted misty slate (`#1c2c26`) so walking/gesturing poses read crisply
-  - Far background layers: subtle blur (`kelir-far-blur`) + slower parallax (`0.18x`)
-  - Foreground framing leaves/pillars: faster parallax (`1.15x`)
+Read alongside [cinematic-shot-catalog.md](./cinematic-shot-catalog.md) and [visual-style-packs.md](./visual-style-packs.md). All ready-to-use components live in [templates/remotion-engine/](../templates/remotion-engine/).
 
 ---
 
-## 2. Multi-Angle Pacing Rule (Anti-Boring Directing)
+## 1. Starter Remotion Engine Components (`templates/remotion-engine/`)
 
-Viewers on TikTok, Reels, and Shorts drop off if a static wide frame sits unchanged for 15–20 seconds. Structure every **60–70s Part** into **7–9 distinct scene cuts** (`5–9 seconds` per cut):
+Copy the entire folder into your project's `src/engine/` (keep `./types` sibling imports intact):
 
-1. **Wide Establishing Exterior (`0–8s`):** Location landmark, sky/moon, weather, protagonist entering frame.
-2. **Approach / Medium Exterior (`8–15s`):** Porch, gate, bridge, or doorway; flickering light detail.
-3. **Character Two-Shot (`15–23s`):** Protagonist meeting caretaker/local; expressive silhouette action (handing key, pointing, smoking kretek).
-4. **Tight Reaction / Warning Close-Up (`23–31s`):** Tighter zoom (`1.15 -> 1.25`) + mood shift darker during warning dialogue.
-5. **Interior Architecture Shot (`31–39s`):** Step inside! Hallway, staircase, wooden bedroom, dining table, bathroom faucet, or window wall.
-6. **Prop / Detail Cutaway (`39–47s`):** Dramatic macro shot (creeping puddle under door, ticking wall clock, dripping brass key, wet banknote on seat, black-framed photo).
-7. **POV / Suspense Shot (`47–56s`):** Flashlight beam cutting through mist, shadows moving behind curtains or glass.
-8. **Climax / Twist Reveal (`56–65s`):** Camera push-in + subtle screen shake (`shakeIntensity: 2–4`) + chilling silhouette reveal.
+| File | Purpose |
+| :--- | :--- |
+| `types.ts` | Complete TypeScript contracts (`EpisodeSpec`, `PartSpec`, `SceneSpec`, `ShotType`, `CameraAngle`, `CameraMotionPreset`, `SceneTransitionType`, `ForegroundFrameKind`, `StylePackId`, `MoodPaletteId`, `ActorPlacement`). |
+| `palettes.ts` | **12 Mood Palettes** + **6 Visual Style Packs** (`resolveMoodPalette`, `resolveStylePack`). |
+| `cameraPresets.ts` | **11 eased camera motion curves** + organic handheld breathing + beat-synced `punchAtSec` zoom shock. |
+| `ForegroundFrames.tsx` | **7 near-plane occlusion frames** (`foliage`, `doorframe`, `door-crack`, `curtains`, `window-bars`, `keyhole`, `tunnel-arch`) moving at stronger parallax. |
+| `CinematicVfx.tsx` | 7-bank blurred drifting mist, rain, `rainOnGlass`, particles (`dust`, `embers`, `ash`, `fireflies`), `swingingLamp`, `godRaysIntensity`, `flashlightSweep`, animated SVG film grain, VHS scanlines, heartbeat vignette, and chromatic glitch bursts. |
+| `SilhouetteRigs.tsx` | **10 articulated silhouette actor types** (`protagonist`, `companion`, `elder`, `entity-tall`, `young-guard`, `gatekeeper`, `dancer-spirit`, `caretaker`, `shopkeeper`, `window-figure`) with **18 actions** + `LanternProp`. |
+| `HybridCinemaStage.tsx` | Core multi-plane 2.5D stage with image/video (`backdropVideo`) support, mathematically safe `9:16` + `16:9` overscan bleed, and **8 active entry transitions**. |
+| `ChromeOverlay.tsx` | Editorial title block, optional VHS `REC` HUD, per-scene `SceneDiegeticOverlay` (`locationChyron`, `timestamp`, `hookText`), plus `FullIntroOverlay`, `ChapterInterludeCard`, `CliffhangerBanner`, and `ClosingOutroCard`. |
+| `SubtitleOverlay.tsx` | Progressive word-by-word centered subtitles synced to millisecond line boundaries (max 5 words in `9:16`, 8 in `16:9`) with style-pack `highlightColor`. |
+| `EpisodeRenderer.tsx` | Drop-in `PartRenderer`, `FullEpisodeRenderer`, and `getFullEpisodeFrames` wiring Frame 0–2 auto covers, transitions, audio mix (`sfxGain: 0.5`), and optional custom SVG environment hooks. |
 
 ---
 
-## 3. Critical Remotion Camera & Viewport Rules
+## 2. Critical Camera & Viewport Rules
 
-### Rule A — Camera Pan Uses Relative Deltas (NEVER Absolute Coordinates!)
-`KelirStage` computes the SVG `viewBox` as:
-```ts
-const vx = baseViewX + (viewW - effW) / 2 + camX + shakeX;
-const vy = baseViewY + (viewH - effH) / 2 + camY + shakeY;
+1. **Relative Pan Deltas Only:** Keep `camera.startX` / `endX` within `-75..+75` and `startY` / `endY` within `-45..+45`. Use `scene.focusX` (`0..1920`, default `960`) to center the `9:16` crop horizontally on your subject. Passing `960` into `startX` pushes the scene off-screen (caught automatically by `scripts/audit-visuals.mjs`).
+2. **Automatic Overscan Bleed (v2.0 Fix):** `HybridCinemaStage` computes `minSafeBleed` from `aspect`, `maxPanX/Y`, `shakeAmp`, and `dutchAngleDeg` (`>= 1.24×` in `9:16`), preventing black edge leaks during tilts and whip pans.
+3. **Full-Bleed Custom SVG Interiors:** When writing optional `renderEnvironmentBack` interior walls, draw `<rect x={-260} y={-360} width={2440} height={1820} />` so `9:16` vertical viewports (`baseViewY = -190`) never expose sky gaps above the ceiling.
+4. **Keep Text Out of Generated Images:** Always prompt `NO text, NO letters, NO numbers`. Put location tags, timestamps (`02:14 WIB`), and hook titles in `scene.overlay` so typography stays razor-sharp in both `9:16` and `16:9`.
+
+---
+
+## 3. Generating 12–18 Varied Backdrops
+
+Create `episodes/epXX-<slug>/scenes-manifest.json` modeled on [templates/scenes-manifest.example.json](../templates/scenes-manifest.example.json), then run:
+
+```bash
+# Option A: Gemini Nano Banana 2.1 (recommended)
+GEMINI_API_KEY="$GEMINI_API_KEY" node scripts/generate-scenes.mjs episodes/ep01/scenes-manifest.json
+
+# Option B: OpenAI gpt-image-1
+OPENAI_API_KEY="$OPENAI_API_KEY" node scripts/generate-scenes.mjs episodes/ep01/scenes-manifest.json --provider=openai
+
+# Option C: Export ready-to-use prompts.md for your agent's built-in image tool
+node scripts/generate-scenes.mjs episodes/ep01/scenes-manifest.json --export-prompts
 ```
-- Use **`focusX`** (`0..1920`) to center the `9:16` vertical viewport horizontally on your subject.
-- Keep **`camera.startX` / `camera.endX`** as small relative pan deltas (`-70` to `+70`), and **`startY` / `endY`** between `-45` and `+45`. Passing `960` into `startX` pushes the entire scene off-screen!
 
-### Rule B — Full-Bleed Interior Backgrounds for `9:16` Vertical
-In `9:16` mode, `baseViewY` extends to `-190` above `y=0` and past `y=1080` at the bottom. Every interior scene (`corridor`, `bedroom`, `room-window`) MUST start its background wall `<rect>` at `x={-260} y={-360} width={2440} height={1820}` so no sky gap leaks above the ceiling!
-
-### Rule C — Signage Placement Clearance
-Never place floating wooden/metal signs around `y=550–700` where standing actor heads (`y≈620–680`) overlap the text. Mount signs high (`y=460–515`) above character heads.
+To upgrade your opening hook and climax even further, generate 2–4 short muted MP4 clips (3–5s) using an image-to-video tool and attach them via `scene.backdropVideo` — `HybridCinemaStage` automatically plays them with `<OffthreadVideo muted />` behind your VFX and foreground frames.
 
 ---
 
-## 4. Progressive Word-by-Word Centered Subtitles
+## 4. Automatic Frame 0–2 Cover Embedding
 
-To keep subtitles clean, readable, and never stacked:
-- Split every caption cue into short chunks (**max 5 words** in `9:16`, **max 8 words** in `16:9`).
-- Estimate word onset proportionally across `cue.startSec..cue.endSec` (anchored to the exact per-line boundaries in `epXX-sync.json`).
-- **Render only mounted words (`currentTimeSec >= word.startSec - 0.03`)** inside a centered flex container (`justifyContent: "center"`) so partial lines remain strictly centered instead of drifting left.
-- Highlight the currently spoken word with warm luminance while previous words in the chunk stay crisp ivory.
-
----
-
-## 5. Automatic Frame 0–2 Cover Embedding
-
-Social APIs (Buffer for TikTok/IG Reels/Threads, Facebook Pages API, and YouTube Shorts) default profile grid covers to **Frame 0** of the uploaded video.
-
-1. Render all 4 episode thumbnails (`01_thumbnail_youtube_1280x720.jpg` + `02..04_cover_part1..3_9x16.jpg`) **before** rendering MP4s.
-2. Copy them into `public/thumbnails/epXX/`.
-3. Wire `coverImageFile` on each `PartSpec` and `fullCoverVerticalFile` / `fullThumbnailHorizontalFile` on `EpisodeSpec`.
-4. Render the cover poster on `<Sequence from={0} durationInFrames={3}>` and disable fade-in (`fadeIn={false}`) on the opening scene so Frame 0 is 100% sharp poster art with zero black flash.
+Social platforms default profile grid thumbnails to **Frame 0**.
+1. Render all 4 episode posters (`1280×720` YouTube thumbnail + 3 `1080×1920` Part covers) **before** rendering MP4s.
+2. Place them in `public/thumbnails/epXX/`.
+3. Set `part.coverImageFile`, `episode.fullCoverVerticalFile`, and `episode.fullThumbnailHorizontalFile`.
+4. `EpisodeRenderer` renders the poster on `<Sequence from={0} durationInFrames={3}>` and sets `fadeIn={false}` on Scene 1 so Frame 0 is crisp poster art with zero black flash.
 
 ---
 
-## 6. Mandatory Visual QA Before Batch Rendering
+## 5. Mandatory Automated Audit & Visual QA Gate
 
-Before running `renderMedia` for 5 full MP4s:
-1. Render 6–8 keyframe PNG stills (`renderStill`) covering every new environment, rig, close-up, and both `9:16` and `16:9` aspects.
-2. Visually inspect EVERY PNG and all 4 thumbnail JPEGs.
-3. Verify: zero overlapping signage, zero ceiling gaps, centered subtitles, crisp contrast, clean bottom-right corner on the `1280×720` YouTube thumbnail.
-4. After full MP4 render, run `ffprobe` on every MP4 to verify resolution, `24/1` fps, duration, and both video + audio streams.
+Before rendering any Full HD MP4:
+```bash
+# 1. Check scene manifest variety
+node scripts/audit-visuals.mjs episodes/ep01/scenes-manifest.json
+
+# 2. Check full TypeScript episode spec & verify assets exist in public/
+node scripts/audit-visuals.mjs src/episodes/ep01.ts --public=public
+
+# 3. Verify TypeScript compilation
+npx tsc --noEmit
+```
+Fix every `[ERR]` (slow cuts `> 6.5s`, back-to-back repeated backdrop/shotType, 3× identical camera angles, `< 60%` hybrid coverage, absolute pixel pan coordinates, missing files) and aim for **Score ≥ 85/100**. Then render and visually inspect 6–8 `renderStill` PNGs plus all 4 thumbnail JPEGs before running final batch `renderMedia`.
