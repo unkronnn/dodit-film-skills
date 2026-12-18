@@ -26,7 +26,8 @@ Verified native-cadence Indonesian voices available on `https://openradio.io/api
 | :--- | :--- | :--- | :--- |
 | **Narator Utama** | `narator` | `elevenlabs_DhviVjyyzzz1RNaMeBsF` | Restu — warm, calm, hypnotic Indonesian storyteller |
 | **Sesepuh / Penjaga / Suara Mistis** | `sesepuh` | `elevenlabs_IMaRqUzeNVCT6ks9SI4Y` | Bambang — raspy, mature, breathy Javanese-Indonesian tone |
-| **Protagonis / Teman Pria** | `dodit` | `elevenlabs_Bg6KNp66MkNAZdWJECjU` | Gunawan — natural late-20s conversational Indonesian male |
+| **Protagonis / Teman Pria** | `protagonis` / `dodit` | `elevenlabs_9xbpr4eAs6X2XRr5hfZ3` | Ucan — natural mid-20s warm conversational Indonesian male (no robotic hiss) |
+| **Teman Pendamping Pria** | `companion` | `elevenlabs_YfJ5oZ4aBgYs5gWJva1W` | Budi — assertive, punchy young Indonesian male |
 | **Ibu Warung / Karakter Wanita** | `wanita` | `elevenlabs_RbNgJzKAV7jpYJNtCBpj` | Citra — gentle, expressive native Indonesian female |
 
 Inline ElevenLabs v4 performance tags that work well with `eleven_v4`:

@@ -57,7 +57,7 @@ const FFMPEG_ENV = {
 const VOICE_PRESETS = {
   narator: "elevenlabs_DhviVjyyzzz1RNaMeBsF", // Restu - Warm Indonesian Narrator
   sesepuh: "elevenlabs_IMaRqUzeNVCT6ks9SI4Y", // Bambang - Raspy Mature Male
-  protagonis: "elevenlabs_Bg6KNp66MkNAZdWJECjU", // Gunawan - Casual Young Male
+  protagonis: "elevenlabs_9xbpr4eAs6X2XRr5hfZ3", // Ucan - Warm Natural Young Male
   wanita: "elevenlabs_RbNgJzKAV7jpYJNtCBpj", // Citra - Expressive Indonesian Female
 };
 
