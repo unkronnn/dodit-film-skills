@@ -1,4 +1,4 @@
-# Cinematic 16-Shot Catalog, 8 Camera Angles & Hybrid Directing (v2.0)
+# Cinematic 16-Shot Catalog, 8 Camera Angles & Hybrid Directing (v2.1)
 
 Short-form viewers swipe away within seconds when a video recycles 4–5 eye-level static images with identical linear zoom. Follow this v2.0 directing guide so every 60-second Part feels **hand-edited like an animated short film**.
 
@@ -84,3 +84,18 @@ Never reuse the same `backdropImage` on two adjacent cuts, and keep **every cut 
 
 - **Part 3 (Flight & Cold Dawn Twist — 12 cuts, ~58s):**
   Resume on `dutch-climax` (`flash-cut`), cut fast (`3–4s`) through `pov-flashlight`, `interior-corridor` (`whip-blur`), `over-the-shoulder`, `approach-threshold`, then **snap the palette from `ember-terror` straight to `cold-dawn`** via `black-beat` for `wide-establishing` morning reveal, `two-shot-dialogue`, `sepia-archive` flashback macro (`stylePack` override), `tight-reaction`, `macro-prop` final proof, and `window-reflection` haunting echo.
+
+---
+
+## 5. Camera Blocking & Character Framing Rules (v2.1 Mandatory)
+
+Never treat a 2D silhouette rig like a flat paper sticker pasted on top of a perspective illustration. Direct every actor shot with cinema blocking:
+
+| Situation | Avoid (Looks Flat / Unnatural) | Do This Instead (`v2.1.0`) |
+| :--- | :--- | :--- |
+| **Climbing stairs / walking down receding road** | Side-profile `"walk"` sliding left-to-right across ditches or steps | Use rear-3/4 `"climb-away"` or `"walk-away"` with `scale` → `endScale` aligned strictly on the stairs/road axis |
+| **Two-person dialogue (`two-shot-dialogue`)** | Tiny full-body figures floating on roadside bushes or uneven slopes | Frame **waist-up Medium Shot** (`framing: "medium"`, `y: 1350–1360`, `scale: 2.72–2.78`, `x: ~740` & `~1185`); avoid pointing handheld flashlights straight into the other actor's chest |
+| **Solo warning / emotional beat (`tight-reaction`)** | Full-body cutout standing over a gutter on a dark oval disc | Frame **chest-up Close-Up** (`framing: "closeup"`, `y: 1380–1385`, `scale: 3.10–3.20`) so feet exit cleanly below both `9:16` and `16:9` frames |
+| **POV Flashlight (`pov-flashlight`)** | Flat translucent diagonal triangle | Enable `flashlightSweep: true` (`v2.1` darkness cutout mask + concentric LED hotspot + dust motes) on darkened misty scenes |
+| **Standing near a painted or foreground doorway** | Tiny actor whose head sits below the doorknob | Calibrate human scale (`~70–79%` of doorway height, waist near doorknob); never place full-body actors on extreme close-up door backdrops |
+| **Village / indoor / urban episodes** | Giant mountain-climbing camping carrier backpack | Pass `noPack: true` on `protagonist` / `companion` unless the story is an actual mountain hike |

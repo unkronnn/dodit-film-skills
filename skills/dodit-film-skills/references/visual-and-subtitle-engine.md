@@ -1,4 +1,4 @@
-# Visual Engine v2.0 & Subtitle Guide
+# Visual Engine v2.1 & Subtitle Guide
 
 Read alongside [cinematic-shot-catalog.md](./cinematic-shot-catalog.md) and [visual-style-packs.md](./visual-style-packs.md). All ready-to-use components live in [templates/remotion-engine/](../templates/remotion-engine/).
 
@@ -14,8 +14,8 @@ Copy the entire folder into your project's `src/engine/` (keep `./types` sibling
 | `palettes.ts` | **12 Mood Palettes** + **6 Visual Style Packs** (`resolveMoodPalette`, `resolveStylePack`). |
 | `cameraPresets.ts` | **11 eased camera motion curves** + organic handheld breathing + beat-synced `punchAtSec` zoom shock. |
 | `ForegroundFrames.tsx` | **7 near-plane occlusion frames** (`foliage`, `doorframe`, `door-crack`, `curtains`, `window-bars`, `keyhole`, `tunnel-arch`) moving at stronger parallax. |
-| `CinematicVfx.tsx` | 7-bank blurred drifting mist, rain, `rainOnGlass`, particles (`dust`, `embers`, `ash`, `fireflies`), `swingingLamp`, `godRaysIntensity`, `flashlightSweep`, animated SVG film grain, VHS scanlines, heartbeat vignette, and chromatic glitch bursts. |
-| `SilhouetteRigs.tsx` | **10 articulated silhouette actor types** (`protagonist`, `companion`, `elder`, `entity-tall`, `young-guard`, `gatekeeper`, `dancer-spirit`, `caretaker`, `shopkeeper`, `window-figure`) with **18 actions** + `LanternProp`. |
+| `CinematicVfx.tsx` | 7-bank blurred drifting mist, rain, `rainOnGlass`, particles (`dust`, `embers`, `ash`, `fireflies`), `swingingLamp`, `godRaysIntensity`, **v2.1 optical POV `flashlightSweep`** (darkness cutout mask + concentric LED hotspot + mist scatter + illuminated dust motes), animated SVG film grain, VHS scanlines, heartbeat vignette, and chromatic glitch bursts. |
+| `SilhouetteRigs.tsx` | **10 articulated silhouette actor types** (`protagonist`, `companion`, `elder`, `entity-tall`, `young-guard`, `gatekeeper`, `dancer-spirit`, `caretaker`, `shopkeeper`, `window-figure`) with **20 actions** (incl. **v2.1 rear-3/4 `walk-away` / `climb-away`**, biomechanical bent-knee gait solver, rounded joint caps, anatomically layered front arm/lantern z-order, **optical `HandheldFlashlightProp`**, `endScale` depth scaling, and `framing: "medium" | "closeup"` auto-shadow rules). |
 | `HybridCinemaStage.tsx` | Core multi-plane 2.5D stage with image/video (`backdropVideo`) support, mathematically safe `9:16` + `16:9` overscan bleed, and **8 active entry transitions**. |
 | `ChromeOverlay.tsx` | Editorial title block, optional VHS `REC` HUD, per-scene `SceneDiegeticOverlay` (`locationChyron`, `timestamp`, `hookText`), plus `FullIntroOverlay`, `ChapterInterludeCard`, `CliffhangerBanner`, and `ClosingOutroCard`. |
 | `SubtitleOverlay.tsx` | Progressive word-by-word centered subtitles synced to millisecond line boundaries (max 5 words in `9:16`, 8 in `16:9`) with style-pack `highlightColor`. |
@@ -29,6 +29,12 @@ Copy the entire folder into your project's `src/engine/` (keep `./types` sibling
 2. **Automatic Overscan Bleed (v2.0 Fix):** `HybridCinemaStage` computes `minSafeBleed` from `aspect`, `maxPanX/Y`, `shakeAmp`, and `dutchAngleDeg` (`>= 1.24×` in `9:16`), preventing black edge leaks during tilts and whip pans.
 3. **Full-Bleed Custom SVG Interiors:** When writing optional `renderEnvironmentBack` interior walls, draw `<rect x={-260} y={-360} width={2440} height={1820} />` so `9:16` vertical viewports (`baseViewY = -190`) never expose sky gaps above the ceiling.
 4. **Keep Text Out of Generated Images:** Always prompt `NO text, NO letters, NO numbers`. Put location tags, timestamps (`02:14 WIB`), and hook titles in `scene.overlay` so typography stays razor-sharp in both `9:16` and `16:9`.
+5. **Human-Scale Door & Actor Proportions (`v2.0.1`):** `ForegroundFrames` renders `doorframe` (`x: 745..1175`) and `door-crack` (`x: 710..1140`, open peek gap `x: 899..1140`, center `x ≈ 1015`) as realistic closed interior doorways (`740 px` tall, top lintel `y = 275`, floor threshold `y = 1015`, full door width `430 px`, doorknob at waist height `y = 662`). At `scale = 1.0`, adult rigs are `~262–288 px` tall (`entity-tall` is `~420 px`). Use `scale = 1.85–2.05` (`y ≈ 1005–1012`) for an adult standing right inside a foreground doorway (`~70–79%` of door height), `scale = 2.35–2.50` in front of a full-height painted backdrop door, and `scale = 1.45–1.60` for `entity-tall` looming near the top lintel.
+6. **Cinematic Camera Blocking, Perspective Travel & Framing (`v2.1.0`):**
+   - **Receding Roads & Stairs (`walk-away` / `climb-away` + `endScale`):** When a backdrop has stairs, a road, or a corridor receding into depth, NEVER walk side-profile characters sideways across the image. Use `action: "walk-away"` or `"climb-away"` with `scale` → `endScale` (e.g., `scale: 1.32, endScale: 0.94`, `y: 1035, endY: 895`) strictly aligned on the walkable path/steps.
+   - **Waist-Up Medium & Chest-Up Close-Up Framing (`framing: "medium" | "closeup"`):** Because `9:16` viewBox spans `y = -190..1303` and `16:9` spans `y = 0..1080`, placing dialogue/reaction actors at `y: 1350–1360, scale: 2.72–2.80, framing: "medium"` or `y: 1380–1385, scale: 3.10–3.20, framing: "closeup"` cleanly crops the lower body off-frame in **both** `9:16` and `16:9`, places heads at the cinematic golden upper-middle, and automatically hides floating ground shadows.
+   - **Optical Flashlights (`HandheldFlashlightProp` & `flashlightSweep`):** Handheld actor flashlights cast a multi-layered screen-blended LED emitter flare + inner bright core + outer mist scatter angled forward-downward onto the path (`rotate(98)`). POV `flashlightSweep` renders an ambient darkness cutout mask around an organically scanning circular LED hotspot (`Lissajous` handheld sway + illuminated dust motes).
+   - **Costume Realism (`noPack: true`):** Set `noPack: true` for village, indoor, roadside, or pilgrimage scenes so `protagonist`/`companion` wear sleek tailored outdoor jackets instead of mountain hiking carriers.
 
 ---
 

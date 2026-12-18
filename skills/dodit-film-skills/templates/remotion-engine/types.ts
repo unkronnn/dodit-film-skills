@@ -144,6 +144,8 @@ export type RigActorType =
 export type ActorAction =
   | "idle"
   | "walk"
+  | "walk-away"
+  | "climb-away"
   | "warn-cane"
   | "raise-lantern"
   | "freeze"
@@ -161,6 +163,8 @@ export type ActorAction =
   | "hand-key"
   | "tap-glass";
 
+export type ActorFraming = "full" | "medium" | "closeup";
+
 export interface ActorPlacement {
   id: string;
   type: RigActorType;
@@ -168,11 +172,17 @@ export interface ActorPlacement {
   x: number;
   /** World X at end of scene (optional walking/gliding translation) */
   endX?: number;
-  /** World Y ground baseline in 0..1080 canonical coordinates */
+  /** World Y ground baseline in 0..1080 canonical coordinates (use ~1180-1280 for medium/closeup bust shots) */
   y: number;
-  /** Optional World Y at end of scene (for sloped trails) */
+  /** Optional World Y at end of scene (for sloped trails or stair climbs) */
   endY?: number;
   scale?: number;
+  /** Optional ending scale for perspective depth travel (e.g. walking/climbing away into fog) */
+  endScale?: number;
+  /** Cinematic shot framing: full-body, waist-up medium shot, or chest-up closeup (auto-hides floating ground shadow) */
+  framing?: ActorFraming;
+  /** Override soft ground contact shadow visibility (auto-hidden for medium/closeup, cropped feet, or floating spirits) */
+  groundShadow?: boolean;
   flipX?: boolean;
   action: ActorAction;
   speed?: number;

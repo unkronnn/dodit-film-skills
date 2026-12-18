@@ -84,39 +84,134 @@ export const SvgAtmosphericVfx: React.FC<SvgVfxProps> = ({
   beamOriginX,
   flicker,
 }) => {
-  const beamAngleDeg = -22 + Math.sin(timeSec * 1.15) * 28;
   const lampSwingDeg = Math.sin(timeSec * 1.65) * 11;
   const accent = palette.accent ?? "#f6d186";
 
+  // Organic handheld POV LED flashlight scanning target (Lissajous + micro-tremor)
+  const torchX =
+    beamOriginX +
+    Math.sin(timeSec * 0.92) * 185 +
+    Math.sin(timeSec * 3.15 + 0.7) * 14;
+  const torchY =
+    490 +
+    Math.sin(timeSec * 0.68 + 0.45) * 160 +
+    Math.cos(timeSec * 2.85) * 11;
+  const torchHandX = beamOriginX + 165 + Math.sin(timeSec * 0.92) * 28;
+  const torchHandY = 1290;
+  const dx = torchX - torchHandX;
+  const dy = torchY - torchHandY;
+  const torchLen = Math.max(120, Math.hypot(dx, dy));
+  const torchAngleDeg = (Math.atan2(dx, -dy) * 180) / Math.PI;
+  const torchPulse = 0.94 + Math.sin(timeSec * 14.3) * 0.03 + Math.sin(timeSec * 5.7) * 0.03;
+
   return (
     <g pointerEvents="none">
-      {/* Diagonal Volumetric God-Rays */}
+      {/* Diagonal Volumetric God-Rays (soft-blurred) */}
       {godRaysIntensity > 0.02 && (
-        <g opacity={godRaysIntensity * 0.28 * lightsOutFactor * flicker}>
+        <g opacity={godRaysIntensity * 0.3 * lightsOutFactor * flicker} filter="url(#v2-beam-blur)">
           <polygon points="180,-320 420,-320 980,1420 560,1420" fill="url(#v2-godray)" />
           <polygon points="560,-320 740,-320 1320,1420 980,1420" fill="url(#v2-godray)" opacity={0.68} />
           <polygon points="940,-320 1080,-320 1620,1420 1380,1420" fill="url(#v2-godray)" opacity={0.45} />
         </g>
       )}
 
-      {/* Swinging Practical Pendant Lamp */}
+      {/* Swinging Practical Pendant Lamp (soft volumetric cone + warm bulb halo) */}
       {swingingLamp && (
         <g transform={`translate(${beamOriginX}, -220) rotate(${lampSwingDeg.toFixed(2)})`}>
+          <circle
+            cx="0"
+            cy="432"
+            r="96"
+            fill="url(#lantern-halo-grad)"
+            opacity={0.55 * lightsOutFactor * flicker}
+          />
+          <polygon
+            points="-48,422 48,422 480,1560 -480,1560"
+            fill="url(#v2-lamp-cone)"
+            filter="url(#v2-beam-blur)"
+            opacity={0.72 * lightsOutFactor * flicker}
+          />
           <line x1="0" y1="0" x2="0" y2="390" stroke="#0b0c0c" strokeWidth="5" />
           <polygon points="-46,390 46,390 64,422 -64,422" fill="#0d0f0f" />
           <circle cx="0" cy="432" r="14" fill="#fff2cc" opacity={0.92 * lightsOutFactor * flicker} />
-          <polygon
-            points="-54,422 54,422 480,1560 -480,1560"
-            fill="url(#v2-lamp-cone)"
-            opacity={0.72 * lightsOutFactor * flicker}
-          />
         </g>
       )}
 
-      {/* Sweeping Volumetric Flashlight Beam */}
-      {flashlightSweep && (
-        <g transform={`translate(${beamOriginX}, 1060) rotate(${beamAngleDeg.toFixed(2)})`}>
-          <polygon points="-28,0 28,0 360,-1380 -360,-1380" fill="url(#v2-flashlight-cone)" />
+      {/* Optical POV LED Flashlight Sweep (v2.1.0: darkness cutout mask + concentric LED hotspot + delicate mist scatter) */}
+      {flashlightSweep && lightsOutFactor > 0.18 && (
+        <g>
+          <defs>
+            <radialGradient
+              id="v2-torch-darkness-mask"
+              gradientUnits="userSpaceOnUse"
+              cx={torchX}
+              cy={torchY}
+              r={470}
+            >
+              <stop offset="0%" stopColor="#020508" stopOpacity="0" />
+              <stop offset="30%" stopColor="#020508" stopOpacity="0.06" />
+              <stop offset="56%" stopColor="#020508" stopOpacity="0.44" />
+              <stop offset="82%" stopColor="#020508" stopOpacity="0.72" />
+              <stop offset="100%" stopColor="#020508" stopOpacity="0.82" />
+            </radialGradient>
+          </defs>
+          {/* Ambient darkness outside the moving LED flashlight beam */}
+          <rect
+            x="-420"
+            y="-420"
+            width="2760"
+            height="2040"
+            fill="url(#v2-torch-darkness-mask)"
+            opacity={0.78 * lightsOutFactor}
+          />
+          {/* Subtle atmospheric fog shaft from lower-right camera hand to beam target */}
+          <g
+            transform={`translate(${torchHandX.toFixed(1)}, ${torchHandY}) rotate(${torchAngleDeg.toFixed(2)})`}
+            style={{ mixBlendMode: "screen" }}
+            opacity={0.55 * torchPulse}
+          >
+            <polygon
+              points={`-18,0 18,0 195,${(-torchLen).toFixed(1)} -195,${(-torchLen).toFixed(1)}`}
+              fill="url(#v2-flashlight-cone)"
+              filter="url(#v2-beam-heavy)"
+            />
+          </g>
+          {/* Concentric LED Lens Optics landing on target surface (outer spill + crisp warm-white core) */}
+          <g style={{ mixBlendMode: "screen" }} opacity={torchPulse}>
+            <ellipse
+              cx={torchX}
+              cy={torchY}
+              rx={330}
+              ry={275}
+              fill="url(#v2-pov-torch-spill)"
+              filter="url(#v2-beam-blur)"
+            />
+            <ellipse
+              cx={torchX}
+              cy={torchY}
+              rx={155}
+              ry={130}
+              fill="url(#v2-pov-torch-hotspot)"
+              filter="url(#v2-beam-soft)"
+            />
+            {/* Tiny floating dust motes catching light right inside the LED hotspot */}
+            {[
+              { ox: -54, oy: -28, r: 2.1, p: 0.4 },
+              { ox: 42, oy: -46, r: 1.7, p: 1.7 },
+              { ox: -22, oy: 36, r: 1.9, p: 2.9 },
+              { ox: 64, oy: 24, r: 1.6, p: 4.1 },
+              { ox: 12, oy: -14, r: 2.3, p: 5.2 },
+            ].map((d, idx) => (
+              <circle
+                key={idx}
+                cx={torchX + d.ox + Math.sin(timeSec * 1.4 + d.p) * 14}
+                cy={torchY + d.oy + Math.cos(timeSec * 1.1 + d.p) * 10}
+                r={d.r}
+                fill="#fffdf0"
+                opacity={(0.32 + 0.35 * Math.abs(Math.sin(timeSec * 2.1 + d.p))) * lightsOutFactor}
+              />
+            ))}
+          </g>
         </g>
       )}
 

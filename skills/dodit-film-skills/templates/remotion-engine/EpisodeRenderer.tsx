@@ -150,7 +150,7 @@ function activeAccent(styleAccent: string, paletteAccent?: string): string {
   return paletteAccent ?? styleAccent;
 }
 
-export interface PartRendererProps {
+export type PartRendererProps = {
   episode: EpisodeSpec;
   part: PartSpec;
   aspect: AspectMode;
@@ -158,7 +158,7 @@ export interface PartRendererProps {
   customPalettes?: Record<string, MoodPalette>;
   renderEnvironmentBack?: (ctx: CustomEnvironmentRenderCtx) => React.ReactNode;
   renderEnvironmentFront?: (ctx: CustomEnvironmentRenderCtx) => React.ReactNode;
-}
+};
 
 /**
  * Renders a single serialized Part (for 9:16 Shorts/TikTok/Reels or embedded inside FullEpisodeRenderer).

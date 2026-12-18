@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * DODIT Film Skills v2.0 — Visual Variety & Anti-Monotony Auditor
+ * DODIT Film Skills v2.1 — Visual Variety, Camera Blocking & Anti-Monotony Auditor
  *
  * Deterministic pre-render gate (zero npm dependencies). Inspects an episode's
  * TypeScript spec (src/episodes/epXX.ts) or JSON spec and scores visual variety (0-100).
@@ -11,6 +11,7 @@
  *   - Back-to-back duplicate backdropImage, shotType, or 3x repeated cameraAngle/mood
  *   - Missing or heavily recycled AI/video backdrops
  *   - Monotonous camera presets / zoom directions & off-screen absolute pixel startX/endX bugs
+ *   - Awkward sideways "walk" on receding approach-threshold paths (recommends walk-away/climb-away + endScale)
  *   - Low transition/VFX/foreground diversity
  *   - Missing asset files inside public/ (when --public=<dir> is supplied)
  *
@@ -140,6 +141,24 @@ function parseSceneBlock(block, fallbackId) {
       };
     }
   }
+  const actors = [];
+  const actMatch = block.match(/\bactors\s*:\s*\[/);
+  if (actMatch) {
+    const actOpen = block.indexOf("[", actMatch.index);
+    const actInner = extractBalanced(block, actOpen, "[", "]");
+    if (actInner) {
+      for (const aBlk of splitTopLevelObjects(actInner.text)) {
+        actors.push({
+          id: readStr(aBlk, "id") || "actor",
+          type: readStr(aBlk, "type"),
+          action: readStr(aBlk, "action"),
+          framing: readStr(aBlk, "framing"),
+          y: readNum(aBlk, "y"),
+          endScale: readNum(aBlk, "endScale"),
+        });
+      }
+    }
+  }
   return {
     id: readStr(block, "id") || fallbackId,
     durationSec: readNum(block, "durationSec"),
@@ -159,6 +178,7 @@ function parseSceneBlock(block, fallbackId) {
     flashlightSweep: readBool(block, "flashlightSweep"),
     heartbeatIntensity: readNum(block, "heartbeatIntensity"),
     glitchAtSec: readNum(block, "glitchAtSec"),
+    actors,
     camera,
   };
 }
@@ -189,13 +209,13 @@ function loadPartsFromFile(filePath) {
     }
   }
 
-  // Extract every `scenes: [ ... ]` array from TypeScript EpisodeSpec
+  // Extract inline `scenes: [ ... ]` OR helper-wrapped `SceneSpec[] = normalizeSceneDurations([ ... ])` / `PART*_SCENES: SceneSpec[] = [ ... ]`
   const parts = [];
-  const regex = /\bscenes\s*:\s*\[/g;
+  const regex = /(?:\bscenes\s*:\s*\[|:\s*SceneSpec\[\]\s*=\s*(?:[A-Za-z0-9_]+\s*\(\s*)?\[)/g;
   let match;
   let idx = 0;
   while ((match = regex.exec(raw)) !== null) {
-    const openIdx = raw.indexOf("[", match.index);
+    const openIdx = raw.indexOf("[", match.index + match[0].length - 1);
     const balanced = extractBalanced(raw, openIdx, "[", "]");
     if (!balanced) continue;
     idx++;
@@ -312,6 +332,14 @@ function main() {
           errors.push(`${tag}: repeats shotType "${s.shotType}" back-to-back.`);
         }
       }
+      // v2.1.0 Camera Blocking QA: discourage sideways walk across receding approach-threshold paths
+      if (!isManifest && s.shotType === "approach-threshold" && Array.isArray(s.actors)) {
+        for (const a of s.actors) {
+          if (a.action === "walk" && (a.type === "protagonist" || a.type === "companion")) {
+            warnings.push(`${tag}: actor "${a.id}" uses sideways "walk" on approach-threshold — prefer rear-3/4 "walk-away"/"climb-away" + endScale for receding paths/stairs.`);
+          }
+        }
+      }
       if (prev && prev2) {
         if (s.mood && prev.mood === s.mood && prev2.mood === s.mood) {
           warnings.push(`${tag}: 3 consecutive scenes share mood "${s.mood}" — shift color lighting.`);
@@ -367,12 +395,14 @@ function main() {
     }
   }
 
-  // Recycling & coverage checks
+  // Recycling & coverage checks (scales proportionally for long-form > 45-scene episodes)
+  const reuseErrThreshold = totalScenes > 45 ? Math.max(6, Math.ceil(totalScenes / 6.5)) : 4;
+  const reuseWarnThreshold = totalScenes > 45 ? Math.max(4, Math.ceil(totalScenes / 9)) : 3;
   for (const [asset, count] of backdropUsage.entries()) {
-    if (count >= 4) {
-      errors.push(`Asset "${asset}" is recycled ${count} times across the episode (max 2-3).`);
-    } else if (count === 3 && !isManifest) {
-      warnings.push(`Asset "${asset}" is recycled 3 times — consider generating an alternate angle or macro cutaway.`);
+    if (count >= reuseErrThreshold) {
+      errors.push(`Asset "${asset}" is recycled ${count} times across ${totalScenes} scenes (max < ${reuseErrThreshold}).`);
+    } else if (count >= reuseWarnThreshold && !isManifest) {
+      warnings.push(`Asset "${asset}" is recycled ${count} times — consider generating an alternate angle or macro cutaway.`);
     }
   }
 
@@ -390,7 +420,7 @@ function main() {
   const score = Math.max(0, Math.min(100, 100 - errors.length * 14 - warnings.length * 4));
 
   console.log(`\n=============================================================`);
-  console.log(`  DODIT Film Skills v2.0 — Visual Variety Audit`);
+  console.log(`  DODIT Film Skills v2.1 — Visual Variety & Camera Blocking Audit`);
   console.log(`  Target  : ${opts.target} (${loaded.parts.length} section(s), ${totalScenes} scene(s))`);
   console.log(`  Hybrid  : ${coveragePct}% (${hybridScenes - videoScenes} images, ${videoScenes} video clips)`);
   console.log(`  Score   : ${score}/100  |  Errors: ${errors.length}  |  Warnings: ${warnings.length}`);

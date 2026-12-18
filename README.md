@@ -11,7 +11,7 @@
 Ubah satu ide cerita daerah, horor lokal, misteri, atau fiksi bersambung menjadi **3 video pendek vertikal (9:16)**, **1 film penuh vertikal (9:16)**, **1 film penuh widescreen (16:9)**, **4 poster cover otomatis**, dan **jadwal upload otomatis ke 5 platform sosmed** langsung dari AI coding agent kamu.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F5B742?style=for-the-badge)](./LICENSE)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-D9822B?style=for-the-badge)](https://github.com/unkronnn/dodit-film-skills/releases)
+[![Release](https://img.shields.io/badge/Release-v2.1.0-D9822B?style=for-the-badge)](https://github.com/unkronnn/dodit-film-skills/releases)
 [![Agent Skills](https://img.shields.io/badge/Standard-Agent%20Skills-1F4E3D?style=for-the-badge)](./skills/dodit-film-skills/SKILL.md)
 [![Works With](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20Codex-111815?style=for-the-badge)](#instalasi-cepat)
 [![Author](https://img.shields.io/badge/By-%40unkronnn%20%7C%20DODIT%20IDN-0E231D?style=for-the-badge)](https://github.com/unkronnn)
@@ -26,7 +26,20 @@ Ubah satu ide cerita daerah, horor lokal, misteri, atau fiksi bersambung menjadi
 
 ---
 
-## Baru di v2.0.0: Rombak Total Variasi Visual & Anti-Slideshow Engine
+## Baru di v2.1.0: Camera Blocking Sinematik, Gait Biomekanis & Optical LED Flashlight
+
+Update **`v2.1.0`** (melanjutkan rombak variasi visual **`v2.0.0`**) memperbaiki langsung realisme kamera, animasi karakter, proporsi pintu/hantu, dan pencahayaan senter:
+
+| Upgrade v2.1.0 | Sebelumnya (`v2.0.0`) | Sekarang (`v2.1.0`) |
+| :--- | :--- | :--- |
+| **Jalan & Naik Tangga** | Siluet profil samping berjalan menyamping kaku di atas tangga/jalan | **Rear-3/4 `walk-away` & `climb-away`** + `endScale` perspektif kedalaman + **gait biomekanis lutut tekuk, sendi bulat & z-order lentera bebas tembus kaki** |
+| **Senter POV & Tangan** | Segitiga datar transparan / batang gelap tanpa cahaya | **Optical LED Flashlight Engine**: *darkness cutout mask*, hotspot LED melingkar konsentris + *mist scatter* + partikel debu bercahaya & lens flare di tangan |
+| **Framing Kamera Dialog** | Full-body kecil melayang di semak/selokan dengan bayangan oval keras | **`framing: "medium"` (waist-up) & `"closeup"` (chest-up)** yang rapi di `9:16` & `16:9` dengan auto-hide bayangan lantai + aturan blocking di `audit-visuals.mjs` |
+| **Proporsi Pintu & Hantu** | Kusen pintu terlalu tinggi & figur hantu kurang realistis | **Pintu skala manusia `740 px`** (gagang setinggi pinggang) + **desain ulang 3 rig hantu** (`entity-tall`, `dancer-spirit`, `window-figure`) |
+
+---
+
+## Ringkasan Lompatan v2.0.0 → v2.1.0: Anti-Slideshow Engine
 
 Update **`v2.0.0`** menjawab langsung masukan komunitas soal visual yang terasa monoton/seperti slideshow di versi sebelumnya:
 
@@ -109,7 +122,7 @@ Lalu salin folder `skills/dodit-film-skills` ke lokasi skill sesuai AI coding ag
 
 ### Opsi 3: Tanpa Git (Download ZIP Siap Pakai)
 
-Buka halaman [**Releases**](https://github.com/unkronnn/dodit-film-skills/releases), unduh `DODIT-Film-Skills-v2.0.0.zip`, ekstrak folder `dodit-film-skills/`, dan pindahkan ke direktori skill di tabel atas.
+Buka halaman [**Releases**](https://github.com/unkronnn/dodit-film-skills/releases), unduh `DODIT-Film-Skills-v2.1.0.zip`, ekstrak folder `dodit-film-skills/`, dan pindahkan ke direktori skill di tabel atas.
 
 ---
 
@@ -169,14 +182,14 @@ dodit-film-skills/
 │       │   ├── generate-scenes.mjs            # Generator 12-18 backdrop (Gemini / OpenAI / prompt export)
 │       │   └── audit-visuals.mjs              # Validator anti-monoton & skor variasi visual (0-100)
 │       └── templates/
-│           ├── remotion-engine/               # 10 komponen starter Remotion v2.0 siap salin
-│           │   ├── types.ts                   # Schema episode, shot, angle, style pack & VFX
+│           ├── remotion-engine/               # 10 komponen starter Remotion v2.1 siap salin
+│           │   ├── types.ts                   # Schema episode, shot, angle, framing, style pack & VFX
 │           │   ├── palettes.ts                # 12 Mood Palettes + 6 Visual Style Packs
 │           │   ├── cameraPresets.ts           # 11 eased camera motion presets + zoom punch
-│           │   ├── ForegroundFrames.tsx       # 7 framing parallax (foliage, door-crack, keyhole, dll.)
-│           │   ├── CinematicVfx.tsx           # Mist 7-bank, rain-on-glass, embers/ash, grain, VHS, glitch
-│           │   ├── SilhouetteRigs.tsx         # 10 tokoh siluet artikulasi + 18 aksi + LanternProp
-│           │   ├── HybridCinemaStage.tsx      # Stage 2.5D image/video + 8 transisi aktif
+│           │   ├── ForegroundFrames.tsx       # 7 framing parallax skala manusia (doorframe, keyhole, dll.)
+│           │   ├── CinematicVfx.tsx           # Optical POV LED flashlight, mist 7-bank, rain-on-glass, grain, VHS
+│           │   ├── SilhouetteRigs.tsx         # 10 tokoh siluet biomekanis + 20 aksi (walk-away/climb-away) + optical torch
+│           │   ├── HybridCinemaStage.tsx      # Stage 2.5D image/video + 8 transisi aktif + optical defs
 │           │   ├── ChromeOverlay.tsx          # Title bar, VHS HUD, chyron, hook, intro/chapter/outro
 │           │   ├── SubtitleOverlay.tsx        # Subtitle progresif terpusat per kata
 │           │   └── EpisodeRenderer.tsx        # PartRenderer + FullEpisodeRenderer + Frame-0 cover

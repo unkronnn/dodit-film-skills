@@ -366,10 +366,60 @@ export const HybridCinemaStage: React.FC<HybridCinemaStageProps> = ({
               <feGaussianBlur stdDeviation="1.4" />
             </filter>
 
+            <filter id="v2-beam-soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5.5" />
+            </filter>
+
+            <filter id="v2-beam-blur" x="-35%" y="-25%" width="170%" height="150%">
+              <feGaussianBlur stdDeviation="20" />
+            </filter>
+
+            <filter id="v2-beam-heavy" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="34" />
+            </filter>
+
+            <filter id="v2-soft-shadow" x="-35%" y="-35%" width="170%" height="170%">
+              <feGaussianBlur stdDeviation="4.2" />
+            </filter>
+
+            <radialGradient id="v2-torch-lens-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+              <stop offset="28%" stopColor="#fff4cf" stopOpacity="0.78" />
+              <stop offset="62%" stopColor="#ffd98a" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#ffd98a" stopOpacity="0" />
+            </radialGradient>
+
+            <linearGradient id="v2-torch-core-grad" x1="0" y1="0.5" x2="1" y2="0.5">
+              <stop offset="0%" stopColor="#fffef4" stopOpacity="0.88" />
+              <stop offset="28%" stopColor="#f0f5ff" stopOpacity="0.52" />
+              <stop offset="68%" stopColor="#d2e4f8" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#d2e4f8" stopOpacity="0" />
+            </linearGradient>
+
+            <linearGradient id="flashlight-beam-grad" x1="0" y1="0.5" x2="1" y2="0.5">
+              <stop offset="0%" stopColor="#fff7df" stopOpacity="0.58" />
+              <stop offset="38%" stopColor="#dbe8f5" stopOpacity="0.24" />
+              <stop offset="78%" stopColor="#bfd6ea" stopOpacity="0.07" />
+              <stop offset="100%" stopColor="#bfd6ea" stopOpacity="0" />
+            </linearGradient>
+
+            <radialGradient id="v2-pov-torch-hotspot" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#fffef4" stopOpacity={0.56 * lightsOutFactor} />
+              <stop offset="26%" stopColor="#eef4ff" stopOpacity={0.34 * lightsOutFactor} />
+              <stop offset="60%" stopColor="#c8dcf0" stopOpacity={0.11 * lightsOutFactor} />
+              <stop offset="100%" stopColor="#c8dcf0" stopOpacity={0} />
+            </radialGradient>
+
+            <radialGradient id="v2-pov-torch-spill" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#e8f0f8" stopOpacity={0.22 * lightsOutFactor} />
+              <stop offset="52%" stopColor="#b8cde0" stopOpacity={0.08 * lightsOutFactor} />
+              <stop offset="100%" stopColor="#b8cde0" stopOpacity={0} />
+            </radialGradient>
+
             <linearGradient id="v2-flashlight-cone" x1="0.5" y1="1" x2="0.5" y2="0">
-              <stop offset="0%" stopColor="#fff4d2" stopOpacity={0.48 * lightsOutFactor} />
-              <stop offset="45%" stopColor="#f6d186" stopOpacity={0.18 * lightsOutFactor} />
-              <stop offset="100%" stopColor="#f6d186" stopOpacity={0} />
+              <stop offset="0%" stopColor="#eef5ff" stopOpacity={0.26 * lightsOutFactor} />
+              <stop offset="48%" stopColor="#cde0f2" stopOpacity={0.1 * lightsOutFactor} />
+              <stop offset="100%" stopColor="#cde0f2" stopOpacity={0} />
             </linearGradient>
 
             <linearGradient id="v2-lamp-cone" x1="0.5" y1="0" x2="0.5" y2="1">
@@ -437,6 +487,7 @@ export const HybridCinemaStage: React.FC<HybridCinemaStageProps> = ({
           {/* Near-Plane Occlusion Foreground Framer */}
           <ForegroundFrames
             kind={foreground}
+            aspect={aspect}
             parallaxOffsetX={parallaxOffsetX}
             timeSec={timeSec}
             edgeColor={palette.edge}
